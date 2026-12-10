@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     latest:
         sourceNamespace: php-v2026.10.00
@@ -14,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:dd4e3d40b0e697f07bee4069e3ca284ac883112f18f8186be97968205df959ca
         sourceBlobDigest: sha256:197b145d3f850c4ed8f5d9285ac2ef8ae15d88f2e5c1ce9d825544aa5e3cdac4
         codeSamplesNamespace: v2026.10.00-php-code-samples
-        codeSamplesRevisionDigest: sha256:d0e76c1a42102a32c99fd2aa0d4c3df413f9b385508c4f9225126332894789e2
+        codeSamplesRevisionDigest: sha256:e7f8ce5fab8d60d35048458427f3a171b69a78d803ae82d46a5c1a0028b2a99d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

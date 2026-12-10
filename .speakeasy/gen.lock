@@ -3,17 +3,17 @@ id: ee1e5eb3-b690-486d-b5c3-f102db66e238
 management:
   docChecksum: 1082bb38bd9036147e7c3474fa692d03
   docVersion: v2026.10.00
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 26.10.0-beta.11
-  configChecksum: 19d0f9fe11186854b9663e476f211d00
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 26.10.0
+  configChecksum: 2077612d4ff5306b71628bd2fbf74e91
   repoURL: https://github.com/moovfinancial/moov-php.git
   installationURL: https://github.com/moovfinancial/moov-php.git
   published: true
 persistentEdits:
-  generation_id: 48d352d3-f04b-40df-86e1-058e07133f54
-  pristine_commit_hash: c64daabce8ffc1c344f7ad6ca5e75b90126bf70c
-  pristine_tree_hash: 7585be95b4a04b87cc47d4c9fa4c7d6219c34f25
+  generation_id: 5257e17a-480d-42fe-a1c2-d907d84b8da7
+  pristine_commit_hash: c8b1964698017e0060d5c3b3c207d3edd583de5d
+  pristine_tree_hash: f3cfc5e75180a9770fceb40a534f351d8aea3e68
 features:
   php:
     constsAndDefaults: 0.2.2
@@ -32,7 +32,7 @@ features:
     nameOverrides: 2.81.4
     nullables: 1.0.1
     responseFormat: 0.1.0
-    unions: 0.1.11
+    unions: 0.1.12
 trackedFiles:
   .gitattributes:
     id: 24139dae6567
@@ -11048,8 +11048,8 @@ trackedFiles:
     pristine_git_object: 6c4eb9b9d1bbf57d4db0cdf0095b237b68051ed4
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:87ab66787fecf07572e7c1282969e1605b49de05
-    pristine_git_object: 5fc9dc7d68ad698eddd4601d46a862258449fb25
+    last_write_checksum: sha1:01fb491663403716a657d37ed7242487d9f6fac8
+    pristine_git_object: bc9b83ca7504e79a0b7189f77e3daec442392923
   src/Schedules.php:
     id: 8dbe56d2d033
     last_write_checksum: sha1:6f0d21f80435c051e1beddd63bf681efac9d4099
@@ -11140,8 +11140,8 @@ trackedFiles:
     pristine_git_object: 487b31e7663a82d5df26d2bdf86576e0cb64af62
   src/Utils/MixedJSONHandler.php:
     id: ceb58b45ce9f
-    last_write_checksum: sha1:a5d5648ccaba09d5706e1597c8888ff79cc818f9
-    pristine_git_object: 0c3d254204bee2e4ece5c5f2ea699716e670577c
+    last_write_checksum: sha1:921f3963718adb79fc32aa1549dc3bd262caa4d2
+    pristine_git_object: fb61636f632aa7338524d718bda5e8fcb5a04382
   src/Utils/MultipartMetadata.php:
     id: 4b6a976cbd33
     last_write_checksum: sha1:0e4faedb214cde6a7c61ed51e77d1e748ac4ba5c
@@ -14405,7 +14405,6 @@ examples:
           application/json: [{"eventID": "ns2eh7abvvjv3llz7dwklgo7tu_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "pending"}}, "occurredOn": "2026-08-25T14:00:00Z"}, {"eventID": "lgplcwrtejix5bfoxym5sbn4uy_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:01Z"}, {"eventID": "2eujpmsezbo2dfqsauwm6vsjqe_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:02Z"}, {"eventID": "2bt3eg7khziuvkwvrpfgbr6bmm_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:03Z"}, {"eventID": "2cefzpmzqzp2blzqdpjbk2p3ou_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:04Z"}, {"eventID": "uww2s3fd3vnvtcbd4wyh7vxpou_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:05Z"}, {"eventID": "2hlvny5xbvoddagp27onxermj4_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "returned"}}, "occurredOn": "2026-08-25T14:05:00Z"}, {"eventID": "rolfxjseibjolp5gqenmpx3a4a_xfevt", "eventType": "wallet-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"walletDebit": {"accountID": "7e4b26c2-b399-49ef-8390-50e1ea44d550", "walletID": "4a1e1e9b-e711-42cb-9558-dad3e40d9e3c", "transactionID": "fffee6fa-7359-4a96-9c95-f09df39f139d", "transactionType": "ach-reversal"}}, "occurredOn": "2026-08-25T14:05:01Z"}, {"eventID": "rkirb4ummrokbnhrknhh7srx6q_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "reversed"}}, "occurredOn": "2026-08-25T14:05:02Z"}]
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Php SDK Changes:\n* `moov->invoices->updateInvoice()`: \n  *  `request.updateInvoice->status` **Changed** (Breaking ⚠️)\n* `moov->transfers->listTransferEvents()`: **Added**\n* `moov->invoices->getInvoice()`:  `response.status[200].content[application/pdf` **Added**\n* `moov->statements->list()`:  `response.[]->achFees->bankAccountRiskVerification` **Added**\n* `moov->statements->get()`:  `response.achFees->bankAccountRiskVerification` **Added**\n* `moov->transfers->create()`: \n  *  `request.createTransfer->options->cardPayment` **Changed**\n  *  `response` **Changed**\n  *  `error` **Changed**\n* `moov->transfers->list()`:  `response.[]` **Changed**\n* `moov->transfers->batchGetTransfers()`:  `response.Map<Transfer>` **Changed**\n* `moov->transfers->get()`:  `response` **Changed**\n* `moov->transfers->update()`:  `response` **Changed**\n* `moov->transfers->createReversal()`: \n  *  `request.createReversal->amount` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md
