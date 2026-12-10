@@ -32,25 +32,20 @@ class CreateTransferSource
     public ?string $paymentMethodID = null;
 
     /**
-     * A single-use payment token to use as the transfer's source.
      *
-     *
-     * The payment is authorized when the transfer is created.
-     *
-     * @var ?\Moov\MoovPhp\Models\Components\CreateTransferPaymentToken $paymentToken
+     * @var ?string $paymentToken
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('paymentToken')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\CreateTransferPaymentToken|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CreateTransferPaymentToken $paymentToken = null;
+    public ?string $paymentToken = null;
 
     /**
      * @param  ?string  $transferID
      * @param  ?string  $paymentMethodID
-     * @param  ?\Moov\MoovPhp\Models\Components\CreateTransferPaymentToken  $paymentToken
+     * @param  ?string  $paymentToken
      * @phpstan-pure
      */
-    public function __construct(?string $transferID = null, ?string $paymentMethodID = null, ?CreateTransferPaymentToken $paymentToken = null)
+    public function __construct(?string $transferID = null, ?string $paymentMethodID = null, ?string $paymentToken = null)
     {
         $this->transferID = $transferID;
         $this->paymentMethodID = $paymentMethodID;

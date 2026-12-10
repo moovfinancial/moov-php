@@ -1,31 +1,31 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     latest:
-        sourceNamespace: php-dev
-        sourceRevisionDigest: sha256:54bb8245cf382dd1e8251e0bd957e385ef9cca65b6f3646d372b96a3078ccd15
-        sourceBlobDigest: sha256:dd005d78cae295766b9707fe23a7c4e998980a36d86d2df400093df80d77836e
+        sourceNamespace: php-v2027.01.00
+        sourceRevisionDigest: sha256:2468c465d7a015fdb570e332d64b3a50881902a466fcd31b9270800391fbf426
+        sourceBlobDigest: sha256:6a2b0bd62b2ac482b9d618bb989455df940ecba3b136f6ab502e8a64365aeee6
         tags:
             - latest
-            - dev
+            - v2027.01.00
 targets:
     latest:
         source: latest
-        sourceNamespace: php-dev
-        sourceRevisionDigest: sha256:54bb8245cf382dd1e8251e0bd957e385ef9cca65b6f3646d372b96a3078ccd15
-        sourceBlobDigest: sha256:dd005d78cae295766b9707fe23a7c4e998980a36d86d2df400093df80d77836e
-        codeSamplesNamespace: dev-php-code-samples
-        codeSamplesRevisionDigest: sha256:6adf904a188ea8be231c432167976553aed7d7e41097db52b015a30d10fc7f14
+        sourceNamespace: php-v2027.01.00
+        sourceRevisionDigest: sha256:2468c465d7a015fdb570e332d64b3a50881902a466fcd31b9270800391fbf426
+        sourceBlobDigest: sha256:6a2b0bd62b2ac482b9d618bb989455df940ecba3b136f6ab502e8a64365aeee6
+        codeSamplesNamespace: v2027.01.00-php-code-samples
+        codeSamplesRevisionDigest: sha256:e30661caf4ad18f1f5575594945c42f8c6646248978183e2fb9bc75bbba1dbf3
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
         latest:
             inputs:
-                - location: registry.speakeasyapi.dev/moov/moov/api-dev
+                - location: registry.speakeasyapi.dev/moov/moov/api-v2027.01.00
             overlays:
                 - location: .speakeasy/speakeasy-modifications-overlay.yaml
             registry:
-                location: registry.speakeasyapi.dev/moov/moov/php-dev
+                location: registry.speakeasyapi.dev/moov/moov/php-v2027.01.00
     targets:
         latest:
             target: php
@@ -36,7 +36,7 @@ workflow:
                     token: $packagist_token
             codeSamples:
                 registry:
-                    location: registry.speakeasyapi.dev/moov/moov/dev-php-code-samples
+                    location: registry.speakeasyapi.dev/moov/moov/v2027.01.00-php-code-samples
                 labelOverride:
                     fixedValue: Php (SDK)
                 blocking: false
