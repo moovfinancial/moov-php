@@ -51,7 +51,7 @@ class ListDisputesRequest
     public ?\DateTime $endDateTime = null;
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by at or after this date-time.
      *
      * @var ?\DateTime $respondStartDateTime
      */
@@ -59,7 +59,7 @@ class ListDisputesRequest
     public ?\DateTime $respondStartDateTime = null;
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by before this date-time.
      *
      * @var ?\DateTime $respondEndDateTime
      */

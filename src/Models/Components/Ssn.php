@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** Ssn - Social security number. */
 class Ssn
 {
     /**
+     * Full social security number.
      *
      * @var ?string $full
      */
@@ -20,6 +22,7 @@ class Ssn
     public ?string $full = null;
 
     /**
+     * Last four digits of social security number.
      *
      * @var ?string $lastFour
      */

@@ -105,7 +105,10 @@ class TransferDestination
     public ?CardTransactionDetails $cardDetails = null;
 
     /**
-     * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction.
+     *   DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead. 
+     *
+     *
+     *   RTP specific details about the transaction.
      *
      * @var ?\Moov\MoovPhp\Models\Components\RTPTransactionDetails $rtpDetails
      * @deprecated  field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -116,7 +119,10 @@ class TransferDestination
     public ?RTPTransactionDetails $rtpDetails = null;
 
     /**
-     * Instant-bank specific details about the transaction.
+     *   Instant-bank specific details about the transaction.
+     *
+     *   
+     *   WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      *
      * @var ?\Moov\MoovPhp\Models\Components\InstantBankTransactionDetails $instantBankDetails
      */
