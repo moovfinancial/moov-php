@@ -19,6 +19,7 @@ class SchedulePaymentMethod
     public string $paymentMethodID;
 
     /**
+     * ACH-specific options to apply to scheduled transfers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\AchDetails $achDetails
      */
@@ -28,6 +29,7 @@ class SchedulePaymentMethod
     public ?AchDetails $achDetails = null;
 
     /**
+     * Card-specific options to apply to scheduled transfers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CardDetails $cardDetails
      */

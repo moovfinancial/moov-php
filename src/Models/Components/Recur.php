@@ -23,7 +23,7 @@ class Recur
     public string $recurrenceRule;
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      *
      * @var \Moov\MoovPhp\Models\Components\CreateRunTransfer $runTransfer
      */

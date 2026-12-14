@@ -40,6 +40,7 @@ class ManualTermsOfServiceUpdate
     public ?string $acceptedUserAgent = null;
 
     /**
+     * The URL of the website or app where the terms of service were accepted.
      *
      * @var ?string $acceptedDomain
      */
