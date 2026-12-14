@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class OccurrencesResponse
 {
     /**
+     * Timestamp the occurrence is scheduled to run its transfer after.
      *
      * @var \DateTime $runOn
      */
@@ -19,6 +20,7 @@ class OccurrencesResponse
     public \DateTime $runOn;
 
     /**
+     * Details of the transfer to create when the occurrence runs.
      *
      * @var \Moov\MoovPhp\Models\Components\RunTransfer $runTransfer
      */
@@ -79,6 +81,7 @@ class OccurrencesResponse
     public ?\DateTime $canceledOn = null;
 
     /**
+     * Timestamp when the occurrence ran. Present only after the occurrence has run.
      *
      * @var ?\DateTime $ranOn
      */

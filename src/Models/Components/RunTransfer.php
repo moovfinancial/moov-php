@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** RunTransfer - Details of the transfer to create when the occurrence runs. */
 class RunTransfer
 {
     /**

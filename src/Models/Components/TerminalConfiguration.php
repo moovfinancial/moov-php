@@ -13,6 +13,10 @@ namespace Moov\MoovPhp\Models\Components;
 class TerminalConfiguration
 {
     /**
+     * An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+     *
+     *
+     * The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
      *
      * @var string $configuration
      */

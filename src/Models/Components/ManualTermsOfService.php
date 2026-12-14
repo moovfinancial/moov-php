@@ -37,6 +37,7 @@ class ManualTermsOfService
     public string $acceptedUserAgent;
 
     /**
+     * The URL of the website or app where the terms of service were accepted.
      *
      * @var string $acceptedDomain
      */
