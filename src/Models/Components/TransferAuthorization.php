@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** TransferAuthorization - Authorization and capture amounts for an auth-capture `card-payment` transfer. */
+/** TransferAuthorization - Authorization amounts. Only present for auth-capture `card-payment` transfers. */
 class TransferAuthorization
 {
     /**

@@ -87,6 +87,16 @@ class Ticket
     public ?string $foreignID = null;
 
     /**
+     * The reported payment and reason, present only on tickets created from a payment report.
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\TicketPaymentReport $paymentReport
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('paymentReport')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\TicketPaymentReport|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?TicketPaymentReport $paymentReport = null;
+
+    /**
      * @param  string  $ticketID
      * @param  int  $number
      * @param  string  $title
@@ -97,9 +107,10 @@ class Ticket
      * @param  ?\DateTime  $latestMessageOn
      * @param  ?\DateTime  $closedOn
      * @param  ?string  $foreignID
+     * @param  ?\Moov\MoovPhp\Models\Components\TicketPaymentReport  $paymentReport
      * @phpstan-pure
      */
-    public function __construct(string $ticketID, int $number, string $title, TicketContact $contact, TicketStatus $status, \DateTime $createdOn, \DateTime $updatedOn, ?\DateTime $latestMessageOn = null, ?\DateTime $closedOn = null, ?string $foreignID = null)
+    public function __construct(string $ticketID, int $number, string $title, TicketContact $contact, TicketStatus $status, \DateTime $createdOn, \DateTime $updatedOn, ?\DateTime $latestMessageOn = null, ?\DateTime $closedOn = null, ?string $foreignID = null, ?TicketPaymentReport $paymentReport = null)
     {
         $this->ticketID = $ticketID;
         $this->number = $number;
@@ -111,5 +122,6 @@ class Ticket
         $this->latestMessageOn = $latestMessageOn;
         $this->closedOn = $closedOn;
         $this->foreignID = $foreignID;
+        $this->paymentReport = $paymentReport;
     }
 }

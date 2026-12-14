@@ -118,6 +118,16 @@ class IssuedCardActivity
     public ?IssuingDeclineReason $declineReason = null;
 
     /**
+     * The result of Moov's address verification (AVS) check.
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\IssuingAVSResult $avsResult
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('avsResult')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\IssuingAVSResult|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?IssuingAVSResult $avsResult = null;
+
+    /**
      * @param  \Moov\MoovPhp\Models\Components\IssuingAuthorizationStatus  $status
      * @param  string  $issuedCardID
      * @param  \DateTime  $createdOn
@@ -129,9 +139,10 @@ class IssuedCardActivity
      * @param  ?string  $authorizedAmount
      * @param  ?string  $clearedAmount
      * @param  ?\Moov\MoovPhp\Models\Components\IssuingDeclineReason  $declineReason
+     * @param  ?\Moov\MoovPhp\Models\Components\IssuingAVSResult  $avsResult
      * @phpstan-pure
      */
-    public function __construct(IssuingAuthorizationStatus $status, string $issuedCardID, \DateTime $createdOn, IssuingMerchantData $merchantData, ?string $authorizationID = null, ?string $cardTransactionID = null, ?string $lastFourCardNumber = null, ?string $authorizedUserAccountID = null, ?string $authorizedAmount = null, ?string $clearedAmount = null, ?IssuingDeclineReason $declineReason = null)
+    public function __construct(IssuingAuthorizationStatus $status, string $issuedCardID, \DateTime $createdOn, IssuingMerchantData $merchantData, ?string $authorizationID = null, ?string $cardTransactionID = null, ?string $lastFourCardNumber = null, ?string $authorizedUserAccountID = null, ?string $authorizedAmount = null, ?string $clearedAmount = null, ?IssuingDeclineReason $declineReason = null, ?IssuingAVSResult $avsResult = null)
     {
         $this->status = $status;
         $this->issuedCardID = $issuedCardID;
@@ -144,5 +155,6 @@ class IssuedCardActivity
         $this->authorizedAmount = $authorizedAmount;
         $this->clearedAmount = $clearedAmount;
         $this->declineReason = $declineReason;
+        $this->avsResult = $avsResult;
     }
 }

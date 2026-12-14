@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** CreateTransferSource - Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`. */
+/** CreateTransferSource - Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later). */
 class CreateTransferSource
 {
     /**
@@ -24,6 +24,18 @@ class CreateTransferSource
     public ?string $transferID = null;
 
     /**
+     * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+     *
+     * As with `transferID`, the new transfer executes when the capture completes and is canceled if the capture fails.
+     * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer with `captureID` returns a `422`.
+     *
+     * @var ?string $captureID
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('captureID')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $captureID = null;
+
+    /**
      *
      * @var ?string $paymentMethodID
      */
@@ -32,6 +44,7 @@ class CreateTransferSource
     public ?string $paymentMethodID = null;
 
     /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      *
      * @var ?string $paymentToken
      */
@@ -41,13 +54,15 @@ class CreateTransferSource
 
     /**
      * @param  ?string  $transferID
+     * @param  ?string  $captureID
      * @param  ?string  $paymentMethodID
      * @param  ?string  $paymentToken
      * @phpstan-pure
      */
-    public function __construct(?string $transferID = null, ?string $paymentMethodID = null, ?string $paymentToken = null)
+    public function __construct(?string $transferID = null, ?string $captureID = null, ?string $paymentMethodID = null, ?string $paymentToken = null)
     {
         $this->transferID = $transferID;
+        $this->captureID = $captureID;
         $this->paymentMethodID = $paymentMethodID;
         $this->paymentToken = $paymentToken;
     }
