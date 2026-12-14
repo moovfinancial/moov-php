@@ -21,6 +21,15 @@ class TransferSource
     public ?string $transferID = null;
 
     /**
+     * ID of the capture this transfer is chained off. Present only if the transfer was created with `source.captureID`, in which case `transferID` is omitted.
+     *
+     * @var ?string $captureID
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('captureID')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $captureID = null;
+
+    /**
      *
      * @var ?string $paymentMethodID
      */
@@ -108,6 +117,7 @@ class TransferSource
 
     /**
      * @param  ?string  $transferID
+     * @param  ?string  $captureID
      * @param  ?string  $paymentMethodID
      * @param  ?\Moov\MoovPhp\Models\Components\TransferPaymentMethodType  $paymentMethodType
      * @param  ?\Moov\MoovPhp\Models\Components\TransferAccount  $account
@@ -119,9 +129,10 @@ class TransferSource
      * @param  ?\Moov\MoovPhp\Models\Components\TransferTerminalCard  $terminalCard
      * @phpstan-pure
      */
-    public function __construct(?string $transferID = null, ?string $paymentMethodID = null, ?TransferPaymentMethodType $paymentMethodType = null, ?TransferAccount $account = null, ?TransferPaymentMethodsBankAccount $bankAccount = null, ?TransferPaymentMethodsWallet $wallet = null, ?TransferPaymentMethodsCard $card = null, ?ApplePayResponse $applePay = null, ?GooglePayResponse $googlePay = null, ?TransferTerminalCard $terminalCard = null)
+    public function __construct(?string $transferID = null, ?string $captureID = null, ?string $paymentMethodID = null, ?TransferPaymentMethodType $paymentMethodType = null, ?TransferAccount $account = null, ?TransferPaymentMethodsBankAccount $bankAccount = null, ?TransferPaymentMethodsWallet $wallet = null, ?TransferPaymentMethodsCard $card = null, ?ApplePayResponse $applePay = null, ?GooglePayResponse $googlePay = null, ?TransferTerminalCard $terminalCard = null)
     {
         $this->transferID = $transferID;
+        $this->captureID = $captureID;
         $this->paymentMethodID = $paymentMethodID;
         $this->paymentMethodType = $paymentMethodType;
         $this->account = $account;

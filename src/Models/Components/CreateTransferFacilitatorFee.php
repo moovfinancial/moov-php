@@ -25,19 +25,23 @@ class CreateTransferFacilitatorFee
     /**
      * Markup facilitator fee. Only either `total` or `markup` can be set.
      *
-     * @var ?\Moov\MoovPhp\Models\Components\AmountDecimal $markup
+     *
+     * Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\Markup $markup
+     * @deprecated  field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('markup')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\AmountDecimal|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\Markup|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?AmountDecimal $markup = null;
+    public ?Markup $markup = null;
 
     /**
      * @param  ?\Moov\MoovPhp\Models\Components\AmountDecimal  $total
-     * @param  ?\Moov\MoovPhp\Models\Components\AmountDecimal  $markup
+     * @param  ?\Moov\MoovPhp\Models\Components\Markup  $markup
      * @phpstan-pure
      */
-    public function __construct(?AmountDecimal $total = null, ?AmountDecimal $markup = null)
+    public function __construct(?AmountDecimal $total = null, ?Markup $markup = null)
     {
         $this->total = $total;
         $this->markup = $markup;

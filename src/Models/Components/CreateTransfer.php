@@ -12,7 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class CreateTransfer
 {
     /**
-     * Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+     * Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
      *
      * @var \Moov\MoovPhp\Models\Components\CreateTransferSource $source
      */

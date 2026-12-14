@@ -168,6 +168,7 @@ class CreatedTransfer
     public ?string $groupID = null;
 
     /**
+     * Total amount of refunds initiated against the transfer.
      *
      * @var ?\Moov\MoovPhp\Models\Components\AmountDecimal $refundedAmount
      */
@@ -177,6 +178,7 @@ class CreatedTransfer
     public ?AmountDecimal $refundedAmount = null;
 
     /**
+     * Total amount of disputes initiated against the transfer.
      *
      * @var ?\Moov\MoovPhp\Models\Components\AmountDecimal $disputedAmount
      */
@@ -251,9 +253,7 @@ class CreatedTransfer
     public ?TransferAmountDetails $amountDetails = null;
 
     /**
-     * Authorization amounts.
-     *
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\TransferAuthorization $authorization
      */
