@@ -1829,3 +1829,13 @@ Based on:
 - [php v26.7.10] .
 ### Releases
 - [Composer v26.7.10] https://packagist.org/packages/moov/moov-php#v26.7.10 - .
+
+## 2026-12-14 16:50:44
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v26.7.11] .
+### Releases
+- [Composer v26.7.11] https://packagist.org/packages/moov/moov-php#v26.7.11 - .

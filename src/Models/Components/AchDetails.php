@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** AchDetails - ACH-specific options to apply to scheduled transfers. */
 class AchDetails
 {
     /**

@@ -161,6 +161,7 @@ class CreatedTransfer
     public ?array $cancellations = null;
 
     /**
+     * Total amount of refunds initiated against the transfer.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Amount $refundedAmount
      */
@@ -180,6 +181,7 @@ class CreatedTransfer
     public ?array $refunds = null;
 
     /**
+     * Total amount of disputes initiated against the transfer.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Amount $disputedAmount
      */

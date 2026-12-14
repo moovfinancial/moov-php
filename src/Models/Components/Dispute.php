@@ -54,6 +54,7 @@ class Dispute
     public DisputeTransferDetails $transfer;
 
     /**
+     * The deadline to respond to the dispute by accepting it or submitting evidence.
      *
      * @var \DateTime $respondBy
      */
