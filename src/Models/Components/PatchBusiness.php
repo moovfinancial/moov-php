@@ -90,6 +90,7 @@ class PatchBusiness
     public ?TaxIDUpdate $taxID = null;
 
     /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
      *
      * @var ?bool $ownersProvided
      */

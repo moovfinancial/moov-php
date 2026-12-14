@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** CreateTransferSource - Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`. */
+/** CreateTransferSource - Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later). */
 class CreateTransferSource
 {
     /**
@@ -32,6 +32,7 @@ class CreateTransferSource
     public ?string $paymentMethodID = null;
 
     /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      *
      * @var ?string $paymentToken
      */

@@ -1,9 +1,9 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.4
 sources:
     latest:
         sourceNamespace: php-v2025.07.00
-        sourceRevisionDigest: sha256:dfbd1a61220ab948a6379c424fbc77daecd404a530b4ef677e70a29deb436911
-        sourceBlobDigest: sha256:b1fbfc7484aa8d9857d2263938b42a39360797cbb28e5b14636379881f5e17dd
+        sourceRevisionDigest: sha256:5f93c5c746d36b1477bf1aef12bbe8f4552f07366ad50a159d4c3bff615cab22
+        sourceBlobDigest: sha256:f4a8c364ae0032e5d6d13a7fe1537689a0409b8ee12d0136a4b9378d83345c42
         tags:
             - latest
             - v2025.07.00
@@ -11,10 +11,10 @@ targets:
     latest:
         source: latest
         sourceNamespace: php-v2025.07.00
-        sourceRevisionDigest: sha256:dfbd1a61220ab948a6379c424fbc77daecd404a530b4ef677e70a29deb436911
-        sourceBlobDigest: sha256:b1fbfc7484aa8d9857d2263938b42a39360797cbb28e5b14636379881f5e17dd
+        sourceRevisionDigest: sha256:5f93c5c746d36b1477bf1aef12bbe8f4552f07366ad50a159d4c3bff615cab22
+        sourceBlobDigest: sha256:f4a8c364ae0032e5d6d13a7fe1537689a0409b8ee12d0136a4b9378d83345c42
         codeSamplesNamespace: v2025.07.00-php-code-samples
-        codeSamplesRevisionDigest: sha256:7da2f3f4e44771172ce55828b01fca8939380b323b8ae628721fe5fff7679f4c
+        codeSamplesRevisionDigest: sha256:8c2c33a0c2991a8b9d47b6735a628ba092b723bae2bb11f3e3fd4f6c7e555b15
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
