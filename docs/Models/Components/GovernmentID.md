@@ -5,5 +5,5 @@
 
 | Field                                               | Type                                                | Required                                            | Description                                         |
 | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
-| `ssn`                                               | [?Components\Ssn](../../Models/Components/Ssn.md)   | :heavy_minus_sign:                                  | N/A                                                 |
-| `itin`                                              | [?Components\Itin](../../Models/Components/Itin.md) | :heavy_minus_sign:                                  | N/A                                                 |
+| `ssn`                                               | [?Components\Ssn](../../Models/Components/Ssn.md)   | :heavy_minus_sign:                                  | Social security number.                             |
+| `itin`                                              | [?Components\Itin](../../Models/Components/Itin.md) | :heavy_minus_sign:                                  | Individual taxpayer identification number.          |

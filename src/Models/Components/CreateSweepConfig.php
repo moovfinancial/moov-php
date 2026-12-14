@@ -52,6 +52,10 @@ class CreateSweepConfig
     public ?string $statementDescriptor = null;
 
     /**
+     *   A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+     *
+     *   
+     *   If there is excess money above the minimumBalance, the amount is pushed out.
      *
      * @var ?string $minimumBalance
      */

@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** Itin - Individual taxpayer identification number. */
 class Itin
 {
     /**
+     * Full individual taxpayer identification number.
      *
      * @var ?string $full
      */
@@ -20,6 +22,7 @@ class Itin
     public ?string $full = null;
 
     /**
+     * Last four digits of individual taxpayer identification number.
      *
      * @var ?string $lastFour
      */

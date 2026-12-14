@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class GovernmentID
 {
     /**
+     * Social security number.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Ssn $ssn
      */
@@ -21,6 +22,7 @@ class GovernmentID
     public ?Ssn $ssn = null;
 
     /**
+     * Individual taxpayer identification number.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Itin $itin
      */

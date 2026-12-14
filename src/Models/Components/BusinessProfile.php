@@ -21,6 +21,10 @@ class BusinessProfile
     public string $legalBusinessName;
 
     /**
+     *   Whether individuals who own 25% or more of the business have been identified within representatives.
+     *
+     *
+     *   Once all representatives have been added, update `profile.business.ownersProvided` with the [update an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
      *
      * @var bool $ownersProvided
      */
@@ -98,7 +102,7 @@ class BusinessProfile
     public ?bool $taxIDProvided = null;
 
     /**
-     * $representatives
+     * Add representatives with the [add a representative endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
      *
      * @var ?array<\Moov\MoovPhp\Models\Components\Representative> $representatives
      */
