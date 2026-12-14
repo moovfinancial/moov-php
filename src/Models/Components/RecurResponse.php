@@ -22,6 +22,7 @@ class RecurResponse
     public string $recurrenceRule;
 
     /**
+     * Details of the transfer to create when the occurrence runs.
      *
      * @var \Moov\MoovPhp\Models\Components\RunTransfer $runTransfer
      */
