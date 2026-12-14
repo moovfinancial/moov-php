@@ -63,6 +63,7 @@ class Account
     public Verification $verification;
 
     /**
+     * The date and time the account was created.
      *
      * @var \DateTime $createdOn
      */
@@ -70,6 +71,7 @@ class Account
     public \DateTime $createdOn;
 
     /**
+     * The date and time the account was updated.
      *
      * @var \DateTime $updatedOn
      */
@@ -138,6 +140,7 @@ class Account
     public ?Settings $settings = null;
 
     /**
+     * The date and time the account was disconnected.
      *
      * @var ?\DateTime $disconnectedOn
      */

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** CreateRunTransfer - Defines the attributes of a transfer. */
+/** CreateRunTransfer - Details of the transfer to create when the occurrence runs. */
 class CreateRunTransfer
 {
     /**
