@@ -4,6 +4,37 @@
 
 ### Available Operations
 
+* [createRTAConfig](#creatertaconfig) - Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [getRTAConfig](#getrtaconfig) - Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [updateRTAConfig](#updatertaconfig) - Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [createRTASigningSecret](#creatertasigningsecret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [listRTASigningSecrets](#listrtasigningsecrets) - List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [retireRTASigningSecret](#retirertasigningsecret) - Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [listActivity](#listactivity) - List issued card activity associated with a Moov account.
 
 Activity includes authorizations and settlements in a single list.
@@ -30,6 +61,354 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+## createRTAConfig
+
+Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="createRTAConfig" method="post" path="/issuing/real-time-authorization/{accountID}/config" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$createRTAConfig = new Components\CreateRTAConfig(
+    notificationURL: 'https://royal-precedent.info',
+);
+
+$response = $sdk->issuingTransactions->createRTAConfig(
+    accountID: '<id>',
+    createRTAConfig: $createRTAConfig
+
+);
+
+if ($response->rtaConfig !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `accountID`                                                              | *string*                                                                 | :heavy_check_mark:                                                       | The Moov account that receives real-time authorization (RTA) messages.   |
+| `createRTAConfig`                                                        | [Components\CreateRTAConfig](../../Models/Components/CreateRTAConfig.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+
+### Response
+
+**[?Operations\CreateRTAConfigResponse](../../Models/Operations/CreateRTAConfigResponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| Errors\GenericError   | 400, 409              | application/json      |
+| Errors\RTAConfigError | 422                   | application/json      |
+| Errors\APIException   | 4XX, 5XX              | \*/\*                 |
+
+## getRTAConfig
+
+Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="getRTAConfig" method="get" path="/issuing/real-time-authorization/{accountID}/config" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->getRTAConfig(
+    accountID: '<id>'
+);
+
+if ($response->rtaConfig !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[?Operations\GetRTAConfigResponse](../../Models/Operations/GetRTAConfigResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## updateRTAConfig
+
+Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="updateRTAConfig" method="patch" path="/issuing/real-time-authorization/{accountID}/config" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$updateRTAConfig = new Components\UpdateRTAConfig();
+
+$response = $sdk->issuingTransactions->updateRTAConfig(
+    accountID: '<id>',
+    updateRTAConfig: $updateRTAConfig
+
+);
+
+if ($response->rtaConfig !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `accountID`                                                              | *string*                                                                 | :heavy_check_mark:                                                       | The Moov account that receives real-time authorization (RTA) messages.   |
+| `updateRTAConfig`                                                        | [Components\UpdateRTAConfig](../../Models/Components/UpdateRTAConfig.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+
+### Response
+
+**[?Operations\UpdateRTAConfigResponse](../../Models/Operations/UpdateRTAConfigResponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| Errors\GenericError   | 400, 409              | application/json      |
+| Errors\RTAConfigError | 422                   | application/json      |
+| Errors\APIException   | 4XX, 5XX              | \*/\*                 |
+
+## createRTASigningSecret
+
+Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="createRTASigningSecret" method="post" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->createRTASigningSecret(
+    accountID: '<id>'
+);
+
+if ($response->createdRTASigningSecret !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[?Operations\CreateRTASigningSecretResponse](../../Models/Operations/CreateRTASigningSecretResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\GenericError | 400, 409            | application/json    |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## listRTASigningSecrets
+
+List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="listRTASigningSecrets" method="get" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->listRTASigningSecrets(
+    accountID: '<id>'
+);
+
+if ($response->rtaSigningSecrets !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[?Operations\ListRTASigningSecretsResponse](../../Models/Operations/ListRTASigningSecretsResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## retireRTASigningSecret
+
+Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="retireRTASigningSecret" method="delete" path="/issuing/real-time-authorization/{accountID}/signing-secrets/{signingSecretID}" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->retireRTASigningSecret(
+    accountID: '<id>',
+    signingSecretID: '<id>'
+
+);
+
+if ($response->statusCode === 200) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `signingSecretID`                                                      | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+
+### Response
+
+**[?Operations\RetireRTASigningSecretResponse](../../Models/Operations/RetireRTASigningSecretResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\GenericError | 400, 409            | application/json    |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
 
 ## listActivity
 

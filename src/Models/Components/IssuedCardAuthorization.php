@@ -114,6 +114,16 @@ class IssuedCardAuthorization
     public ?IssuingDeclineReason $declineReason = null;
 
     /**
+     * The result of Moov's address verification (AVS) check.
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\IssuingAVSResult $avsResult
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('avsResult')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\IssuingAVSResult|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?IssuingAVSResult $avsResult = null;
+
+    /**
      * @param  string  $authorizationID
      * @param  string  $issuedCardID
      * @param  string  $fundingWalletID
@@ -126,9 +136,10 @@ class IssuedCardAuthorization
      * @param  ?string  $authorizedUserAccountID
      * @param  ?array<string>  $cardTransactions
      * @param  ?\Moov\MoovPhp\Models\Components\IssuingDeclineReason  $declineReason
+     * @param  ?\Moov\MoovPhp\Models\Components\IssuingAVSResult  $avsResult
      * @phpstan-pure
      */
-    public function __construct(string $authorizationID, string $issuedCardID, string $fundingWalletID, CardIssuingNetwork $network, string $authorizedAmount, IssuingAuthorizationStatus $status, IssuingMerchantData $merchantData, \DateTime $createdOn, ?string $lastFourCardNumber = null, ?string $authorizedUserAccountID = null, ?array $cardTransactions = null, ?IssuingDeclineReason $declineReason = null)
+    public function __construct(string $authorizationID, string $issuedCardID, string $fundingWalletID, CardIssuingNetwork $network, string $authorizedAmount, IssuingAuthorizationStatus $status, IssuingMerchantData $merchantData, \DateTime $createdOn, ?string $lastFourCardNumber = null, ?string $authorizedUserAccountID = null, ?array $cardTransactions = null, ?IssuingDeclineReason $declineReason = null, ?IssuingAVSResult $avsResult = null)
     {
         $this->authorizationID = $authorizationID;
         $this->issuedCardID = $issuedCardID;
@@ -142,5 +153,6 @@ class IssuedCardAuthorization
         $this->authorizedUserAccountID = $authorizedUserAccountID;
         $this->cardTransactions = $cardTransactions;
         $this->declineReason = $declineReason;
+        $this->avsResult = $avsResult;
     }
 }

@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class UpdateRepresentativeGovernmentID
 {
     /**
+     * Social security number.
      *
      * @var ?\Moov\MoovPhp\Models\Components\UpdateRepresentativeSsn $ssn
      */
@@ -21,6 +22,7 @@ class UpdateRepresentativeGovernmentID
     public ?UpdateRepresentativeSsn $ssn = null;
 
     /**
+     * Individual taxpayer identification number.
      *
      * @var ?\Moov\MoovPhp\Models\Components\UpdateRepresentativeItin $itin
      */
