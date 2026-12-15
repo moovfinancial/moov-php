@@ -29,13 +29,24 @@ class CardPaymentRefundProcessingDetails
     public ?CardTransactionFailureCode $failureCode = null;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     *
+     * @var ?string $failureDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failureDescription')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $failureDescription = null;
+
+    /**
      * @param  ?string  $networkTransactionID
      * @param  ?\Moov\MoovPhp\Models\Components\CardTransactionFailureCode  $failureCode
+     * @param  ?string  $failureDescription
      * @phpstan-pure
      */
-    public function __construct(?string $networkTransactionID = null, ?CardTransactionFailureCode $failureCode = null)
+    public function __construct(?string $networkTransactionID = null, ?CardTransactionFailureCode $failureCode = null, ?string $failureDescription = null)
     {
         $this->networkTransactionID = $networkTransactionID;
         $this->failureCode = $failureCode;
+        $this->failureDescription = $failureDescription;
     }
 }
