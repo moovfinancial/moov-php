@@ -37,15 +37,26 @@ class TransferEventCaptureDetails
     public ?CardTransactionFailureCode $failureCode = null;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     *
+     * @var ?string $failureDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failureDescription')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $failureDescription = null;
+
+    /**
      * @param  string  $captureID
      * @param  \Moov\MoovPhp\Models\Components\CaptureStatus  $status
      * @param  ?\Moov\MoovPhp\Models\Components\CardTransactionFailureCode  $failureCode
+     * @param  ?string  $failureDescription
      * @phpstan-pure
      */
-    public function __construct(string $captureID, CaptureStatus $status, ?CardTransactionFailureCode $failureCode = null)
+    public function __construct(string $captureID, CaptureStatus $status, ?CardTransactionFailureCode $failureCode = null, ?string $failureDescription = null)
     {
         $this->captureID = $captureID;
         $this->status = $status;
         $this->failureCode = $failureCode;
+        $this->failureDescription = $failureDescription;
     }
 }
