@@ -54,19 +54,30 @@ class PullFromCardTransferProcessingDetails
     public ?CardTransactionFailureCode $failureCode = null;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     *
+     * @var ?string $failureDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failureDescription')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $failureDescription = null;
+
+    /**
      * @param  \Moov\MoovPhp\Models\Components\PullFromCardTransactionStatus  $status
      * @param  ?string  $authorizationCode
      * @param  ?string  $networkTransactionID
      * @param  ?string  $networkResponseCode
      * @param  ?\Moov\MoovPhp\Models\Components\CardTransactionFailureCode  $failureCode
+     * @param  ?string  $failureDescription
      * @phpstan-pure
      */
-    public function __construct(PullFromCardTransactionStatus $status, ?string $authorizationCode = null, ?string $networkTransactionID = null, ?string $networkResponseCode = null, ?CardTransactionFailureCode $failureCode = null)
+    public function __construct(PullFromCardTransactionStatus $status, ?string $authorizationCode = null, ?string $networkTransactionID = null, ?string $networkResponseCode = null, ?CardTransactionFailureCode $failureCode = null, ?string $failureDescription = null)
     {
         $this->status = $status;
         $this->authorizationCode = $authorizationCode;
         $this->networkTransactionID = $networkTransactionID;
         $this->networkResponseCode = $networkResponseCode;
         $this->failureCode = $failureCode;
+        $this->failureDescription = $failureDescription;
     }
 }

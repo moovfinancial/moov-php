@@ -32,7 +32,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 php:
-  version: 0.0.0-dev.34
+  version: 0.0.0-dev.35
   additionalDependencies:
     autoload: {}
     autoload-dev: {}

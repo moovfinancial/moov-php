@@ -122,6 +122,15 @@ class Capture
     public ?CardTransactionFailureCode $failureCode = null;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     *
+     * @var ?string $failureDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failureDescription')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $failureDescription = null;
+
+    /**
      * @param  string  $captureID
      * @param  \Moov\MoovPhp\Models\Components\AmountDecimal  $amount
      * @param  bool  $isFinal
@@ -134,9 +143,10 @@ class Capture
      * @param  ?\Moov\MoovPhp\Models\Components\TransferAmountDetails  $amountDetails
      * @param  ?\Moov\MoovPhp\Models\Components\AmountDecimal  $facilitatorFeeAmount
      * @param  ?\Moov\MoovPhp\Models\Components\CardTransactionFailureCode  $failureCode
+     * @param  ?string  $failureDescription
      * @phpstan-pure
      */
-    public function __construct(string $captureID, AmountDecimal $amount, bool $isFinal, CaptureStatus $status, \DateTime $createdOn, ?string $description = null, ?array $metadata = null, ?string $foreignID = null, ?TransferLineItems $lineItems = null, ?TransferAmountDetails $amountDetails = null, ?AmountDecimal $facilitatorFeeAmount = null, ?CardTransactionFailureCode $failureCode = null)
+    public function __construct(string $captureID, AmountDecimal $amount, bool $isFinal, CaptureStatus $status, \DateTime $createdOn, ?string $description = null, ?array $metadata = null, ?string $foreignID = null, ?TransferLineItems $lineItems = null, ?TransferAmountDetails $amountDetails = null, ?AmountDecimal $facilitatorFeeAmount = null, ?CardTransactionFailureCode $failureCode = null, ?string $failureDescription = null)
     {
         $this->captureID = $captureID;
         $this->amount = $amount;
@@ -150,5 +160,6 @@ class Capture
         $this->amountDetails = $amountDetails;
         $this->facilitatorFeeAmount = $facilitatorFeeAmount;
         $this->failureCode = $failureCode;
+        $this->failureDescription = $failureDescription;
     }
 }

@@ -47,6 +47,15 @@ class CardPaymentTransferProcessingDetails
     public ?CardTransactionFailureCode $failureCode = null;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     *
+     * @var ?string $failureDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failureDescription')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $failureDescription = null;
+
+    /**
      * The retrieval reference number assigned by the card network to the card payment.
      *
      * @var ?string $retrievalReferenceNumber
@@ -60,15 +69,17 @@ class CardPaymentTransferProcessingDetails
      * @param  ?string  $authorizationCode
      * @param  ?string  $networkTransactionID
      * @param  ?\Moov\MoovPhp\Models\Components\CardTransactionFailureCode  $failureCode
+     * @param  ?string  $failureDescription
      * @param  ?string  $retrievalReferenceNumber
      * @phpstan-pure
      */
-    public function __construct(?CardPaymentTransactionStatus $status = null, ?string $authorizationCode = null, ?string $networkTransactionID = null, ?CardTransactionFailureCode $failureCode = null, ?string $retrievalReferenceNumber = null)
+    public function __construct(?CardPaymentTransactionStatus $status = null, ?string $authorizationCode = null, ?string $networkTransactionID = null, ?CardTransactionFailureCode $failureCode = null, ?string $failureDescription = null, ?string $retrievalReferenceNumber = null)
     {
         $this->status = $status;
         $this->authorizationCode = $authorizationCode;
         $this->networkTransactionID = $networkTransactionID;
         $this->failureCode = $failureCode;
+        $this->failureDescription = $failureDescription;
         $this->retrievalReferenceNumber = $retrievalReferenceNumber;
     }
 }
