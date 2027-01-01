@@ -49,6 +49,15 @@ class IncurredFee
     public ?\DateTime $createdOn = null;
 
     /**
+     * The date and time the fee was billed. Determines which statement includes the fee. Statement periods start and end in Central Time (America/Chicago). Omitted until the fee is billed.
+     *
+     * @var ?\DateTime $billedOn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billedOn')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?\DateTime $billedOn = null;
+
+    /**
      * Name of the fee.
      *
      * @var ?string $feeName
@@ -119,6 +128,7 @@ class IncurredFee
      * @param  ?string  $accountID
      * @param  ?string  $walletID
      * @param  ?\DateTime  $createdOn
+     * @param  ?\DateTime  $billedOn
      * @param  ?string  $feeName
      * @param  ?\Moov\MoovPhp\Models\Components\AmountDecimal  $amount
      * @param  ?\Moov\MoovPhp\Models\Components\GeneratedBy  $generatedBy
@@ -128,12 +138,13 @@ class IncurredFee
      * @param  ?\Moov\MoovPhp\Models\Components\FeePaidBy  $feePaidBy
      * @phpstan-pure
      */
-    public function __construct(?string $feeID = null, ?string $accountID = null, ?string $walletID = null, ?\DateTime $createdOn = null, ?string $feeName = null, ?AmountDecimal $amount = null, ?GeneratedBy $generatedBy = null, ?string $feeGroup = null, ?string $feeProgram = null, ?string $residualID = null, ?FeePaidBy $feePaidBy = null)
+    public function __construct(?string $feeID = null, ?string $accountID = null, ?string $walletID = null, ?\DateTime $createdOn = null, ?\DateTime $billedOn = null, ?string $feeName = null, ?AmountDecimal $amount = null, ?GeneratedBy $generatedBy = null, ?string $feeGroup = null, ?string $feeProgram = null, ?string $residualID = null, ?FeePaidBy $feePaidBy = null)
     {
         $this->feeID = $feeID;
         $this->accountID = $accountID;
         $this->walletID = $walletID;
         $this->createdOn = $createdOn;
+        $this->billedOn = $billedOn;
         $this->feeName = $feeName;
         $this->amount = $amount;
         $this->generatedBy = $generatedBy;

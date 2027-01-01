@@ -57,7 +57,12 @@ class TerminalApplication
     public ?string $packageName = null;
 
     /**
-     * A cryptographic hash of the signing key for the application. Will be returned if platform is `android`.
+     * For Android, this field returns the original SHA-256 fingerprint as stored.
+     *
+     *
+     * Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     *
+     * From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their registration statuses. In v2027.01 and later, use `sha256Digests`.
      *
      * @var ?string $sha256Digest
      */
@@ -75,6 +80,16 @@ class TerminalApplication
     public ?string $versionCode = null;
 
     /**
+     * All signing digests and their registration statuses. Android responses include both `sha256Digest` and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as stored. New integrations should read `sha256Digests`.
+     *
+     * @var ?array<\Moov\MoovPhp\Models\Components\SigningDigest> $sha256Digests
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sha256Digests')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Moov\MoovPhp\Models\Components\SigningDigest>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $sha256Digests = null;
+
+    /**
      * @param  string  $terminalApplicationID
      * @param  \Moov\MoovPhp\Models\Components\TerminalApplicationStatus  $status
      * @param  \Moov\MoovPhp\Models\Components\TerminalApplicationPlatform  $platform
@@ -82,9 +97,10 @@ class TerminalApplication
      * @param  ?string  $packageName
      * @param  ?string  $sha256Digest
      * @param  ?string  $versionCode
+     * @param  ?array<\Moov\MoovPhp\Models\Components\SigningDigest>  $sha256Digests
      * @phpstan-pure
      */
-    public function __construct(string $terminalApplicationID, TerminalApplicationStatus $status, TerminalApplicationPlatform $platform, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null)
+    public function __construct(string $terminalApplicationID, TerminalApplicationStatus $status, TerminalApplicationPlatform $platform, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null, ?array $sha256Digests = null)
     {
         $this->terminalApplicationID = $terminalApplicationID;
         $this->status = $status;
@@ -93,5 +109,6 @@ class TerminalApplication
         $this->packageName = $packageName;
         $this->sha256Digest = $sha256Digest;
         $this->versionCode = $versionCode;
+        $this->sha256Digests = $sha256Digests;
     }
 }

@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** The file's status. */
 enum FileStatus: string
 {
     case Pending = 'pending';

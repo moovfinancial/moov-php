@@ -38,16 +38,27 @@ class AuthorizationSimulationValidationError
     public ?Components\SimulationIssuingMerchantDataValidationError $merchantData = null;
 
     /**
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\SimulationVerificationDataValidationError $verificationData
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('verificationData')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\SimulationVerificationDataValidationError|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?Components\SimulationVerificationDataValidationError $verificationData = null;
+
+    /**
      * @param  ?string  $issuedCardID
      * @param  ?string  $amount
      * @param  ?\Moov\MoovPhp\Models\Components\SimulationIssuingMerchantDataValidationError  $merchantData
+     * @param  ?\Moov\MoovPhp\Models\Components\SimulationVerificationDataValidationError  $verificationData
      * @phpstan-pure
      */
-    public function __construct(?string $issuedCardID = null, ?string $amount = null, ?Components\SimulationIssuingMerchantDataValidationError $merchantData = null)
+    public function __construct(?string $issuedCardID = null, ?string $amount = null, ?Components\SimulationIssuingMerchantDataValidationError $merchantData = null, ?Components\SimulationVerificationDataValidationError $verificationData = null)
     {
         $this->issuedCardID = $issuedCardID;
         $this->amount = $amount;
         $this->merchantData = $merchantData;
+        $this->verificationData = $verificationData;
     }
 
     public function toException(): AuthorizationSimulationValidationErrorThrowable

@@ -38,6 +38,7 @@ class CreateAccount
     public ?array $metadata = null;
 
     /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
      *
      * @var ?\Moov\MoovPhp\Models\Components\TermsOfServicePayload $termsOfService
      */

@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFunds - Underwriting data for the send-funds capabilities, grouped by payment method. */
 class SendFunds
 {
     /**
+     * Underwriting data for the `send-funds.ach` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFundsAch $ach
      */
@@ -21,6 +23,7 @@ class SendFunds
     public ?SendFundsAch $ach = null;
 
     /**
+     * Underwriting data for the `send-funds.push-to-card` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFundsPushToCard $pushToCard
      */
@@ -30,6 +33,7 @@ class SendFunds
     public ?SendFundsPushToCard $pushToCard = null;
 
     /**
+     * Underwriting data for the `send-funds.rtp` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFundsRtp $rtp
      */
@@ -39,6 +43,7 @@ class SendFunds
     public ?SendFundsRtp $rtp = null;
 
     /**
+     * Underwriting data for the `send-funds.instant-bank` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFundsInstantBank $instantBank
      */
@@ -48,6 +53,7 @@ class SendFunds
     public ?SendFundsInstantBank $instantBank = null;
 
     /**
+     * Underwriting data for the `send-funds.wire` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFundsWire $wire
      */

@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class UpsertUnderwriting
 {
     /**
+     * Where the business's customers are located.
      *
      * @var ?\Moov\MoovPhp\Models\Components\GeographicReach $geographicReach
      */
@@ -21,6 +22,7 @@ class UpsertUnderwriting
     public ?GeographicReach $geographicReach = null;
 
     /**
+     * How the business operates and interacts with its customers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\BusinessPresence $businessPresence
      */
@@ -39,6 +41,7 @@ class UpsertUnderwriting
     public ?PendingLitigation $pendingLitigation = null;
 
     /**
+     * The percentage of transactions by customer type. The percentages should total 100.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeShareByCustomerType $volumeShareByCustomerType
      */
@@ -48,6 +51,7 @@ class UpsertUnderwriting
     public ?VolumeShareByCustomerType $volumeShareByCustomerType = null;
 
     /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CollectFunds $collectFunds
      */
@@ -57,6 +61,7 @@ class UpsertUnderwriting
     public ?CollectFunds $collectFunds = null;
 
     /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities.
      *
      * @var ?\Moov\MoovPhp\Models\Components\MoneyTransfer $moneyTransfer
      */
@@ -66,6 +71,7 @@ class UpsertUnderwriting
     public ?MoneyTransfer $moneyTransfer = null;
 
     /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFunds $sendFunds
      */

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Moov\MoovPhp\Models\Operations;
 
+use Moov\MoovPhp\Models\Components;
 use Moov\MoovPhp\Utils\SpeakeasyMetadata;
 class CreateReversalSimulationRequest
 {
@@ -28,13 +29,22 @@ class CreateReversalSimulationRequest
     public string $authorizationID;
 
     /**
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\CreateReversalSimulation $createReversalSimulation
+     */
+    #[SpeakeasyMetadata('request:mediaType=application/json')]
+    public ?Components\CreateReversalSimulation $createReversalSimulation = null;
+
+    /**
      * @param  string  $accountID
      * @param  string  $authorizationID
+     * @param  ?\Moov\MoovPhp\Models\Components\CreateReversalSimulation  $createReversalSimulation
      * @phpstan-pure
      */
-    public function __construct(string $accountID, string $authorizationID)
+    public function __construct(string $accountID, string $authorizationID, ?Components\CreateReversalSimulation $createReversalSimulation = null)
     {
         $this->accountID = $accountID;
         $this->authorizationID = $authorizationID;
+        $this->createReversalSimulation = $createReversalSimulation;
     }
 }

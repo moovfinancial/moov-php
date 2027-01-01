@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFundsWire - Underwriting data for the `send-funds.wire` capability. */
 class SendFundsWire
 {
     /**
+     * Estimated transaction activity for sending funds by wire.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */
