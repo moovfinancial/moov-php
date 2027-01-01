@@ -25,6 +25,7 @@ class PatchAccount
     public ?PatchProfile $profile = null;
 
     /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
      *
      * @var ?\Moov\MoovPhp\Models\Components\TermsOfServicePayloadUpdate $termsOfService
      */
@@ -34,6 +35,7 @@ class PatchAccount
     public ?TermsOfServicePayloadUpdate $termsOfService = null;
 
     /**
+     * Optional alias from a foreign/external system which can be used to reference this resource.
      *
      * @var ?string $foreignID
      */

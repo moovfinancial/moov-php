@@ -26,11 +26,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = 'v2025.07.00';
 
-    public string $sdkVersion = '25.8.23';
+    public string $sdkVersion = '25.8.24';
 
-    public string $genVersion = '2.973.3';
+    public string $genVersion = '2.973.9';
 
-    public string $userAgent = 'speakeasy-sdk/php 25.8.23 2.973.3 v2025.07.00 moov/moov-php';
+    public string $userAgent = 'speakeasy-sdk/php 25.8.24 2.973.9 v2025.07.00 moov/moov-php';
 
     public ?RetryConfig $retryConfig = null;
 

@@ -29,7 +29,7 @@ class IndustryTaxonomy
     public string $displayName;
 
     /**
-     * Category slug
+     * Identifier for the broader category the industry belongs to.
      *
      * @var string $category
      */
