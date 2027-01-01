@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CollectFundsAch - Underwriting data for the `collect-funds.ach` capability. */
 class CollectFundsAch
 {
     /**
+     * Estimated transaction activity for collecting funds through ACH.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */

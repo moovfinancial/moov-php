@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CreateBusinessProfile - Note - Sole proprietors need to be onboarded as business accounts. */
 class CreateBusinessProfile
 {
     /**
@@ -39,6 +40,7 @@ class CreateBusinessProfile
     public ?BusinessType $businessType = null;
 
     /**
+     * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Address $address
      */
@@ -73,6 +75,7 @@ class CreateBusinessProfile
     public ?string $website = null;
 
     /**
+     * A short description of the business.
      *
      * @var ?string $description
      */

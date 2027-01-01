@@ -38,6 +38,7 @@ class Account
     public AccountType $accountType;
 
     /**
+     * The account's display name, generated from its profile.
      *
      * @var string $displayName
      */
