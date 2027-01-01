@@ -53,7 +53,7 @@ class ResolutionLink
     public string $url;
 
     /**
-     * The current status of the resolution link.
+     * The status of a resolution link.
      *
      * @var \Moov\MoovPhp\Models\Components\ResolutionLinkStatus $status
      */

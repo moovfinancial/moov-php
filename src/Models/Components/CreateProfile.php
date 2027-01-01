@@ -21,6 +21,7 @@ class CreateProfile
     public ?CreateIndividualProfile $individual = null;
 
     /**
+     * Note - Sole proprietors need to be onboarded as business accounts.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CreateBusinessProfile $business
      */

@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class MoneyTransferPullFromCard
 {
     /**
+     * Estimated transaction activity for pull-from-card transfers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */

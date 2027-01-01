@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CardVolumeDistributionError - Validation errors for `cardVolumeDistribution`. */
 class CardVolumeDistributionError
 {
     /**
+     * Error message for `ecommercePercentage`.
      *
      * @var ?string $ecommercePercentage
      */
@@ -20,6 +22,7 @@ class CardVolumeDistributionError
     public ?string $ecommercePercentage = null;
 
     /**
+     * Error message for `cardPresentPercentage`.
      *
      * @var ?string $cardPresentPercentage
      */
@@ -28,6 +31,7 @@ class CardVolumeDistributionError
     public ?string $cardPresentPercentage = null;
 
     /**
+     * Error message for `mailOrPhonePercentage`.
      *
      * @var ?string $mailOrPhonePercentage
      */
@@ -36,6 +40,7 @@ class CardVolumeDistributionError
     public ?string $mailOrPhonePercentage = null;
 
     /**
+     * Error message for `debtRepaymentPercentage`.
      *
      * @var ?string $debtRepaymentPercentage
      */

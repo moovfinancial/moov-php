@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** VolumeShareByCustomerType - The percentage of transactions by customer type. The percentages should total 100. */
 class VolumeShareByCustomerType
 {
     /**
+     * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
      *
      * @var ?int $business
      */
@@ -20,6 +22,7 @@ class VolumeShareByCustomerType
     public ?int $business = null;
 
     /**
+     * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
      *
      * @var ?int $consumer
      */
@@ -28,6 +31,7 @@ class VolumeShareByCustomerType
     public ?int $consumer = null;
 
     /**
+     * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
      *
      * @var ?int $p2p
      */

@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** TermsOfServicePayloadUpdate - Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities. */
 class TermsOfServicePayloadUpdate
 {
     /**
+     * Generate a token with the [Terms of Service endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
      *
      * @var ?string $token
      */

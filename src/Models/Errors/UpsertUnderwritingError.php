@@ -13,6 +13,7 @@ use Moov\MoovPhp\Utils;
 class UpsertUnderwritingError
 {
     /**
+     * Error message for `geographicReach`.
      *
      * @var ?string $geographicReach
      */
@@ -21,6 +22,7 @@ class UpsertUnderwritingError
     public ?string $geographicReach = null;
 
     /**
+     * Error message for `businessPresence`.
      *
      * @var ?string $businessPresence
      */
@@ -37,6 +39,7 @@ class UpsertUnderwritingError
     public ?string $pendingLitigation = null;
 
     /**
+     * Validation errors for `volumeShareByCustomerType`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeShareByCustomerTypeError $volumeShareByCustomerType
      */
@@ -55,6 +58,7 @@ class UpsertUnderwritingError
     public ?Components\CollectFundsError $collectFunds = null;
 
     /**
+     * Validation errors for `moneyTransfer`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\MoneyTransferError $moneyTransfer
      */
@@ -114,6 +118,7 @@ class UpsertUnderwritingError
     public ?string $maxTransactionSize = null;
 
     /**
+     * Validation errors for `volumeByCustomerType`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeByCustomerTypeError $volumeByCustomerType
      */
@@ -123,6 +128,7 @@ class UpsertUnderwritingError
     public ?Components\VolumeByCustomerTypeError $volumeByCustomerType = null;
 
     /**
+     * Validation errors for `cardVolumeDistribution`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CardVolumeDistributionError $cardVolumeDistribution
      */
@@ -132,6 +138,7 @@ class UpsertUnderwritingError
     public ?Components\CardVolumeDistributionError $cardVolumeDistribution = null;
 
     /**
+     * Validation errors for `fulfillment`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\FulfillmentDetailsError $fulfillment
      */

@@ -13,7 +13,7 @@ namespace Moov\MoovPhp\Models\Components;
 class CreateResolutionLink
 {
     /**
-     * The recipient contact information for the resolution link.
+     * Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both.
      *
      * @var \Moov\MoovPhp\Models\Components\ResolutionLinkRecipient $recipient
      */

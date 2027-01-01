@@ -27,6 +27,7 @@ class FileDetails
     public string $fileName;
 
     /**
+     * The ID of the account the file belongs to.
      *
      * @var string $accountID
      */
@@ -43,7 +44,6 @@ class FileDetails
     public FilePurpose $filePurpose;
 
     /**
-     * The file's status.
      *
      * @var \Moov\MoovPhp\Models\Components\FileStatus $fileStatus
      */
@@ -52,6 +52,7 @@ class FileDetails
     public FileStatus $fileStatus;
 
     /**
+     * Additional metadata stored with the file, as a JSON-encoded string.
      *
      * @var string $metadata
      */
@@ -59,6 +60,7 @@ class FileDetails
     public string $metadata;
 
     /**
+     * The size of the file in bytes.
      *
      * @var int $fileSizeBytes
      */
@@ -80,6 +82,7 @@ class FileDetails
     public \DateTime $updatedOn;
 
     /**
+     * The reason for the review decision on the file, such as why it was rejected.
      *
      * @var ?string $decisionReason
      */

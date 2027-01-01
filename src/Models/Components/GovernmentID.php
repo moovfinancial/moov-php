@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** GovernmentID - A government ID, such as an SSN or ITIN. */
 class GovernmentID
 {
     /**

@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** VolumeShareByCustomerTypeError - Validation errors for `volumeShareByCustomerType`. */
 class VolumeShareByCustomerTypeError
 {
     /**
+     * Error message for `business`.
      *
      * @var ?string $business
      */
@@ -20,6 +22,7 @@ class VolumeShareByCustomerTypeError
     public ?string $business = null;
 
     /**
+     * Error message for `consumer`.
      *
      * @var ?string $consumer
      */
@@ -28,6 +31,7 @@ class VolumeShareByCustomerTypeError
     public ?string $consumer = null;
 
     /**
+     * Error message for `p2p`.
      *
      * @var ?string $p2p
      */

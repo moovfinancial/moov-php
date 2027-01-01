@@ -18,6 +18,7 @@ namespace Moov\MoovPhp\Models\Components;
 class CardIssuing
 {
     /**
+     * Estimated transaction activity for spending on issued cards.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */

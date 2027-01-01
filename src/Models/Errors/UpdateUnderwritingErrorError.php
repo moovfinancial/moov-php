@@ -36,6 +36,7 @@ class UpdateUnderwritingErrorError
     public ?string $maxTransactionSize = null;
 
     /**
+     * Validation errors for `volumeByCustomerType`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeByCustomerTypeError $volumeByCustomerType
      */
@@ -45,6 +46,7 @@ class UpdateUnderwritingErrorError
     public ?Components\VolumeByCustomerTypeError $volumeByCustomerType = null;
 
     /**
+     * Validation errors for `cardVolumeDistribution`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CardVolumeDistributionError $cardVolumeDistribution
      */
@@ -54,6 +56,7 @@ class UpdateUnderwritingErrorError
     public ?Components\CardVolumeDistributionError $cardVolumeDistribution = null;
 
     /**
+     * Validation errors for `fulfillment`.
      *
      * @var ?\Moov\MoovPhp\Models\Components\FulfillmentDetailsError $fulfillment
      */

@@ -20,8 +20,18 @@ guide for more information.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [createIncremental](#createincremental) - Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+guide for more information.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [createReversal](#createreversal) - Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
 guide for more information.
+
+To reverse part of the authorization, send an `amount`:
+- With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+- If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+- An amount greater than the authorized amount or less than or equal to zero returns an error.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
@@ -234,10 +244,79 @@ if ($response->issuedCardAuthorization !== null) {
 | Errors\ClearingSimulationValidationError | 422                                      | application/json                         |
 | Errors\APIException                      | 4XX, 5XX                                 | \*/\*                                    |
 
+## createIncremental
+
+Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+guide for more information.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="createIncrementalSimulation" method="post" path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/increments" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$createIncrementalAuthorizationSimulation = new Components\CreateIncrementalAuthorizationSimulation(
+    amount: '-14.89',
+);
+
+$response = $sdk->cardIssuing->createIncremental(
+    accountID: '<id>',
+    authorizationID: '<id>',
+    createIncrementalAuthorizationSimulation: $createIncrementalAuthorizationSimulation
+
+);
+
+if ($response->issuedCardAuthorization !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                  | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `accountID`                                                                                                                | *string*                                                                                                                   | :heavy_check_mark:                                                                                                         | The Moov business account for which the card was issued.                                                                   |
+| `authorizationID`                                                                                                          | *string*                                                                                                                   | :heavy_check_mark:                                                                                                         | The ID of the authorization to increment.                                                                                  |
+| `createIncrementalAuthorizationSimulation`                                                                                 | [Components\CreateIncrementalAuthorizationSimulation](../../Models/Components/CreateIncrementalAuthorizationSimulation.md) | :heavy_check_mark:                                                                                                         | N/A                                                                                                                        |
+
+### Response
+
+**[?Operations\CreateIncrementalSimulationResponse](../../Models/Operations/CreateIncrementalSimulationResponse.md)**
+
+### Errors
+
+| Error Type                                               | Status Code                                              | Content Type                                             |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| Errors\GenericError                                      | 400, 409                                                 | application/json                                         |
+| Errors\IncrementalAuthorizationSimulationValidationError | 422                                                      | application/json                                         |
+| Errors\APIException                                      | 4XX, 5XX                                                 | \*/\*                                                    |
+
 ## createReversal
 
 Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
 guide for more information.
+
+To reverse part of the authorization, send an `amount`:
+- With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+- If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+- An amount greater than the authorized amount or less than or equal to zero returns an error.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
@@ -262,11 +341,14 @@ $sdk = MoovPhp\Moov::builder()
     )
     ->build();
 
-
+$createReversalSimulation = new Components\CreateReversalSimulation(
+    amount: '-14.89',
+);
 
 $response = $sdk->cardIssuing->createReversal(
     accountID: '<id>',
-    authorizationID: '<id>'
+    authorizationID: '<id>',
+    createReversalSimulation: $createReversalSimulation
 
 );
 
@@ -277,10 +359,11 @@ if ($response->issuedCardAuthorization !== null) {
 
 ### Parameters
 
-| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `accountID`                                              | *string*                                                 | :heavy_check_mark:                                       | The Moov business account for which the card was issued. |
-| `authorizationID`                                        | *string*                                                 | :heavy_check_mark:                                       | The ID of the authorization to reverse.                  |
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `accountID`                                                                                 | *string*                                                                                    | :heavy_check_mark:                                                                          | The Moov business account for which the card was issued.                                    |
+| `authorizationID`                                                                           | *string*                                                                                    | :heavy_check_mark:                                                                          | The ID of the authorization to reverse.                                                     |
+| `createReversalSimulation`                                                                  | [?Components\CreateReversalSimulation](../../Models/Components/CreateReversalSimulation.md) | :heavy_minus_sign:                                                                          | N/A                                                                                         |
 
 ### Response
 
@@ -288,10 +371,11 @@ if ($response->issuedCardAuthorization !== null) {
 
 ### Errors
 
-| Error Type          | Status Code         | Content Type        |
-| ------------------- | ------------------- | ------------------- |
-| Errors\GenericError | 400, 409            | application/json    |
-| Errors\APIException | 4XX, 5XX            | \*/\*               |
+| Error Type                               | Status Code                              | Content Type                             |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Errors\GenericError                      | 400, 409                                 | application/json                         |
+| Errors\ReversalSimulationValidationError | 422                                      | application/json                         |
+| Errors\APIException                      | 4XX, 5XX                                 | \*/\*                                    |
 
 ## request
 
