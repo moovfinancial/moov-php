@@ -37,7 +37,7 @@ class FeePlan
     public CardAcquiringModel $cardAcquiringModel;
 
     /**
-     * Additional usage-based fees for this plan.
+     * $billableFees
      *
      * @var array<\Moov\MoovPhp\Models\Components\BillableFee> $billableFees
      */

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** BillableFee - A usage-based fee charged when a specific billable event occurs. */
 class BillableFee
 {
     /**
