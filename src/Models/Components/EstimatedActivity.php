@@ -12,6 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class EstimatedActivity
 {
     /**
+     * The expected average transaction amount, in whole US dollars.
      *
      * @var ?int $averageTransactionAmount
      */
@@ -20,6 +21,7 @@ class EstimatedActivity
     public ?int $averageTransactionAmount = null;
 
     /**
+     * The expected largest single transaction amount, in whole US dollars.
      *
      * @var ?int $maximumTransactionAmount
      */
@@ -28,7 +30,10 @@ class EstimatedActivity
     public ?int $maximumTransactionAmount = null;
 
     /**
-     * The low value in each range is included. The high value in each range is excluded.
+     *   The expected total dollar amount of transactions a business will process in a typical month, expressed as a range in US dollars.
+     *
+     *   
+     *   Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers monthly volume of at least $10,000 and less than $50,000.
      *
      * @var ?\Moov\MoovPhp\Models\Components\MonthlyVolumeRange $monthlyVolumeRange
      */

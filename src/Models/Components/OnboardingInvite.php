@@ -75,7 +75,7 @@ class OnboardingInvite
     public ?string $returnURL = null;
 
     /**
-     * The terms of service URL set by the inviter.
+     * Your terms of service URL.
      *
      * @var ?string $termsOfServiceURL
      */
@@ -105,6 +105,7 @@ class OnboardingInvite
     public ?string $redeemedAccountID = null;
 
     /**
+     * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CreateAccount $prefill
      */

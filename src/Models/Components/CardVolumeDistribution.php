@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CardVolumeDistribution - Describes the distribution of card transactions by payment type. Should total 100. */
 class CardVolumeDistribution
 {
     /**
+     * Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum is 100.
      *
      * @var int $ecommercePercentage
      */
@@ -19,6 +21,7 @@ class CardVolumeDistribution
     public int $ecommercePercentage;
 
     /**
+     * Percentage of card transactions that are in-person payments with the card present. Minimum value is 0, maximum is 100.
      *
      * @var int $cardPresentPercentage
      */
@@ -26,6 +29,7 @@ class CardVolumeDistribution
     public int $cardPresentPercentage;
 
     /**
+     * Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
      *
      * @var int $mailOrPhonePercentage
      */
@@ -33,6 +37,7 @@ class CardVolumeDistribution
     public int $mailOrPhonePercentage;
 
     /**
+     * Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
      *
      * @var int $debtRepaymentPercentage
      */

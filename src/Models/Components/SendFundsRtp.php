@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFundsRtp - Underwriting data for the `send-funds.rtp` capability. */
 class SendFundsRtp
 {
     /**
+     * Estimated transaction activity for sending funds through RTP.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */
