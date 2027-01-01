@@ -23,6 +23,7 @@ class Settings
     public ?CardPaymentSettings $cardPayment = null;
 
     /**
+     * User provided settings to manage ACH payments.
      *
      * @var ?\Moov\MoovPhp\Models\Components\ACHPaymentSettings $achPayment
      */

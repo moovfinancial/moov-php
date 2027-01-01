@@ -56,6 +56,7 @@ class CreateRepresentative
     public ?BirthDate $birthDate = null;
 
     /**
+     * A government ID, such as an SSN or ITIN.
      *
      * @var ?\Moov\MoovPhp\Models\Components\GovernmentID $governmentID
      */
