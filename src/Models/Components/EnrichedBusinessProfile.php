@@ -38,6 +38,7 @@ class EnrichedBusinessProfile
     public ?EnrichedIndustryCodes $industryCodes = null;
 
     /**
+     * The legal name under which the entity is registered.
      *
      * @var ?string $legalBusinessName
      */

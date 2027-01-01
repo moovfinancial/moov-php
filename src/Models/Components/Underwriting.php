@@ -13,6 +13,7 @@ namespace Moov\MoovPhp\Models\Components;
 class Underwriting
 {
     /**
+     * The average transaction amount, in whole US dollars.
      *
      * @var int $averageTransactionSize
      */
@@ -20,6 +21,7 @@ class Underwriting
     public int $averageTransactionSize;
 
     /**
+     * The largest single transaction amount, in whole US dollars.
      *
      * @var int $maxTransactionSize
      */
@@ -27,6 +29,7 @@ class Underwriting
     public int $maxTransactionSize;
 
     /**
+     * The average total transaction volume per month, in whole US dollars.
      *
      * @var int $averageMonthlyTransactionVolume
      */
@@ -43,6 +46,7 @@ class Underwriting
     public UnderwritingStatus $status;
 
     /**
+     * The percentage of transactions by customer type. Should total 100.
      *
      * @var \Moov\MoovPhp\Models\Components\VolumeByCustomerType $volumeByCustomerType
      */
@@ -51,6 +55,7 @@ class Underwriting
     public VolumeByCustomerType $volumeByCustomerType;
 
     /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
      *
      * @var \Moov\MoovPhp\Models\Components\CardVolumeDistribution $cardVolumeDistribution
      */
@@ -59,6 +64,7 @@ class Underwriting
     public CardVolumeDistribution $cardVolumeDistribution;
 
     /**
+     * Details about how the business fulfills orders.
      *
      * @var \Moov\MoovPhp\Models\Components\FulfillmentDetails $fulfillment
      */

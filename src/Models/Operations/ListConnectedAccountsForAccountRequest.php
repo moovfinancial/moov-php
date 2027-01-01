@@ -99,6 +99,7 @@ class ListConnectedAccountsForAccountRequest
     public ?Components\CapabilityStatus $capabilityStatus = null;
 
     /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
      *
      * @var ?int $skip
      */
@@ -106,7 +107,7 @@ class ListConnectedAccountsForAccountRequest
     public ?int $skip = null;
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      *
      * @var ?int $count
      */

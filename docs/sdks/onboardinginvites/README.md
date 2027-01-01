@@ -37,6 +37,7 @@ $sdk = MoovPhp\Moov::builder()
     ->build();
 
 $request = new Components\OnboardingInviteRequest(
+    termsOfServiceURL: 'https://example.com/terms-of-service',
     scopes: [
         Components\ApplicationScope::AccountsRead,
     ],
