@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** VolumeByCustomerTypeError - Validation errors for `volumeByCustomerType`. */
 class VolumeByCustomerTypeError
 {
     /**
+     * Error message for `businessToBusinessPercentage`.
      *
      * @var ?string $businessToBusinessPercentage
      */
@@ -20,6 +22,7 @@ class VolumeByCustomerTypeError
     public ?string $businessToBusinessPercentage = null;
 
     /**
+     * Error message for `consumerToBusinessPercentage`.
      *
      * @var ?string $consumerToBusinessPercentage
      */

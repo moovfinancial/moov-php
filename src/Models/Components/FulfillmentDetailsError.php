@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** FulfillmentDetailsError - Validation errors for `fulfillment`. */
 class FulfillmentDetailsError
 {
     /**
+     * Error message for `shipmentDurationDays`.
      *
      * @var ?string $shipmentDurationDays
      */
@@ -20,6 +22,7 @@ class FulfillmentDetailsError
     public ?string $shipmentDurationDays = null;
 
     /**
+     * Error message for `returnPolicy`.
      *
      * @var ?string $returnPolicy
      */

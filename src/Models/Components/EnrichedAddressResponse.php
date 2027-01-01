@@ -12,7 +12,7 @@ namespace Moov\MoovPhp\Models\Components;
 class EnrichedAddressResponse
 {
     /**
-     * $suggestions
+     * A list of addresses that match the search criteria.
      *
      * @var array<\Moov\MoovPhp\Models\Components\AddressSuggestion> $suggestions
      */

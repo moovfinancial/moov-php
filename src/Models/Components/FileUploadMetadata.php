@@ -13,7 +13,7 @@ namespace Moov\MoovPhp\Models\Components;
 class FileUploadMetadata
 {
     /**
-     * The representative ID that the file is for. Required when filePurpose is `representativeVerification`.
+     * The representative ID whom the file is for. Required when `filePurpose` is `representativeVerification`.
      *
      * @var ?string $representativeId
      */
