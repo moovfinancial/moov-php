@@ -14,7 +14,7 @@ class CreateFeePlanAgreement
     /**
      * A unique identifier for a fee plan: the pricing terms, such as flat-rate or cost-plus, that an account 
      *
-     * is charged under its fee plan agreement. Use GET /accounts/{accountID}/fee-plans to list the fee plans 
+     * is charged under its fee plan agreement. Use [GET /accounts/{accountID}/fee-plans](https://docs.moov.io/api/moov-accounts/billing/list-plans/) to list the fee plans 
      * available to assign to a given account.
      *
      * @var string $planID

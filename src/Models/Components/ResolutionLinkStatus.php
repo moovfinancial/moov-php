@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** The status of a resolution link. */
 enum ResolutionLinkStatus: string
 {
     case Active = 'active';

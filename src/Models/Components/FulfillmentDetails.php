@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** FulfillmentDetails - Details about how the business fulfills orders. */
 class FulfillmentDetails
 {
     /**
+     * Whether the business sells physical goods.
      *
      * @var bool $hasPhysicalGoods
      */
@@ -19,6 +21,7 @@ class FulfillmentDetails
     public bool $hasPhysicalGoods;
 
     /**
+     * Whether the business ships products to its customers.
      *
      * @var bool $isShippingProduct
      */
@@ -26,6 +29,7 @@ class FulfillmentDetails
     public bool $isShippingProduct;
 
     /**
+     * The typical number of days it takes to ship an order.
      *
      * @var int $shipmentDurationDays
      */
@@ -33,6 +37,7 @@ class FulfillmentDetails
     public int $shipmentDurationDays;
 
     /**
+     * The business's return policy.
      *
      * @var \Moov\MoovPhp\Models\Components\ReturnPolicyType $returnPolicy
      */

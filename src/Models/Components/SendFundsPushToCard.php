@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFundsPushToCard - Underwriting data for the `send-funds.push-to-card` capability. */
 class SendFundsPushToCard
 {
     /**
+     * Estimated transaction activity for sending funds through push-to-card transfers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */

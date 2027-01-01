@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** ACHPaymentSettings - User provided settings to manage ACH payments. */
 class ACHPaymentSettings
 {
     /**
-     * The description that shows up on ACH transactions. This will default to the account's display name on account creation.
+     * The description that shows up on ACH transactions. This will default to the account's display name on account creation. If `displayName` is longer than 16 characters, it will be truncated.
      *
      * @var string $companyName
      */

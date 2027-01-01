@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** Where the business's customers are located. */
 enum GeographicReach: string
 {
     case InternationalOnly = 'international-only';

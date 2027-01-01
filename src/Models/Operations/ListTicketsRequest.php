@@ -27,7 +27,7 @@ class ListTicketsRequest
     public ?string $cursor = null;
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      *
      * @var ?int $count
      */

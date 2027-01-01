@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFundsInstantBank - Underwriting data for the `send-funds.instant-bank` capability. */
 class SendFundsInstantBank
 {
     /**
+     * Estimated transaction activity for sending funds through instant bank payments.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */

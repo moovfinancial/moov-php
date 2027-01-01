@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** SendFundsAch - Underwriting data for the `send-funds.ach` capability. */
 class SendFundsAch
 {
     /**
+     * Estimated transaction activity for sending funds through ACH.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */
