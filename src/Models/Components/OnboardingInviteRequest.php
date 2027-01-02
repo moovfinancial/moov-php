@@ -53,7 +53,7 @@ class OnboardingInviteRequest
     public ?string $returnURL = null;
 
     /**
-     * Optional URL to your organization's terms of service.
+     * Your terms of service URL.
      *
      * @var ?string $termsOfServiceURL
      */
@@ -74,6 +74,7 @@ class OnboardingInviteRequest
     public ?array $grantScopes = null;
 
     /**
+     * Optional account details used to prefill the onboarding form for the invitee.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CreateAccount $prefill
      */

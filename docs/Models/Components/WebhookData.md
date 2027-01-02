@@ -167,6 +167,24 @@ Components\WebhookDataInvoiceUpdated $value = /* values here */
 Components\WebhookDataNetworkIDUpdated $value = /* values here */
 ```
 
+### `Components\WebhookDataPaymentLinkCreated`
+
+```php
+/**
+* @var \Moov\MoovPhp\Models\Components\WebhookDataPaymentLinkCreated
+*/
+Components\WebhookDataPaymentLinkCreated $value = /* values here */
+```
+
+### `Components\WebhookDataPaymentLinkUpdated`
+
+```php
+/**
+* @var \Moov\MoovPhp\Models\Components\WebhookDataPaymentLinkUpdated
+*/
+Components\WebhookDataPaymentLinkUpdated $value = /* values here */
+```
+
 ### `Components\WebhookDataPaymentMethodEnabled`
 
 ```php

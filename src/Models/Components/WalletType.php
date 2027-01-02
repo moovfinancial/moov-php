@@ -21,4 +21,5 @@ enum WalletType: string
     case Default = 'default';
     case General = 'general';
     case CardIssuing = 'card-issuing';
+    case Fee = 'fee';
 }

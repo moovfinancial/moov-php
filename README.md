@@ -216,8 +216,9 @@ To access this endpoint using an [access token](https://docs.moov.io/api/authent
 * [list](docs/sdks/accounts/README.md#list) - List or search accounts to which the caller is connected.
 
 All supported query parameters are optional. If none are provided the response will include all connected accounts.
-Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and 
-return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need 
 to specify the `/accounts.read` scope.
@@ -246,8 +247,9 @@ you'll need to specify the `/accounts/{accountID}/profile.disconnect` scope.
 * [listConnected](docs/sdks/accounts/README.md#listconnected) - List or search accounts to which the caller is connected.
 
 All supported query parameters are optional. If none are provided the response will include all connected accounts.
-Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and 
-return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need 
 to specify the `/accounts.read` scope.
@@ -531,8 +533,18 @@ guide for more information.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [createIncremental](docs/sdks/cardissuing/README.md#createincremental) - Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+guide for more information.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [createReversal](docs/sdks/cardissuing/README.md#createreversal) - Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
 guide for more information.
+
+To reverse part of the authorization, send an `amount`:
+- With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+- If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+- An amount greater than the authorized amount or less than or equal to zero returns an error.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
@@ -904,6 +916,26 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [listRTADeliveryStates](docs/sdks/issuingtransactions/README.md#listrtadeliverystates) - List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [listRTAMessages](docs/sdks/issuingtransactions/README.md#listrtamessages) - List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [getRTAMessage](docs/sdks/issuingtransactions/README.md#getrtamessage) - Retrieve a real-time authorization (RTA) message with its delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [replayRTAMessages](docs/sdks/issuingtransactions/README.md#replayrtamessages) - Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [createRTASigningSecret](docs/sdks/issuingtransactions/README.md#creatertasigningsecret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
 earlier secondary secret is retired. The response is the only time Moov returns the secret value.
 
@@ -1229,6 +1261,10 @@ you'll need to specify the `/terminal-applications.read` scope.
 * [delete](docs/sdks/terminalapplications/README.md#delete) - Delete a specific terminal application.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/terminal-applications.write` scope.
+* [addSigningDigests](docs/sdks/terminalapplications/README.md#addsigningdigests) - Add signing digests to an Android terminal application.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
 you'll need to specify the `/terminal-applications.write` scope.
 * [createVersion](docs/sdks/terminalapplications/README.md#createversion) - Register a new version of a terminal application. For Android applications, this is used to register a new version code of the application.
 

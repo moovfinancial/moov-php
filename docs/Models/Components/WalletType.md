@@ -13,3 +13,4 @@ Type of a wallet.
 | `Default`     | default       |
 | `General`     | general       |
 | `CardIssuing` | card-issuing  |
+| `Fee`         | fee           |

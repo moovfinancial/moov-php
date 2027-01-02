@@ -20,6 +20,10 @@ you'll need to specify the `/terminal-applications.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/terminal-applications.write` scope.
+* [addSigningDigests](#addsigningdigests) - Add signing digests to an Android terminal application.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/terminal-applications.write` scope.
 * [createVersion](#createversion) - Register a new version of a terminal application. For Android applications, this is used to register a new version code of the application.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
@@ -242,6 +246,70 @@ if ($response->statusCode === 200) {
 | ------------------- | ------------------- | ------------------- |
 | Errors\GenericError | 400, 409            | application/json    |
 | Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## addSigningDigests
+
+Add signing digests to an Android terminal application.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/terminal-applications.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="addTerminalApplicationSigningDigests" method="post" path="/terminal-applications/{terminalApplicationID}/sha256-digests" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$addTerminalApplicationSigningDigests = new Components\AddTerminalApplicationSigningDigests(
+    sha256Digests: [
+        '<value 1>',
+        '<value 2>',
+    ],
+);
+
+$response = $sdk->terminalApplications->addSigningDigests(
+    terminalApplicationID: '12345678-1234-1234-1234-123456789012',
+    addTerminalApplicationSigningDigests: $addTerminalApplicationSigningDigests
+
+);
+
+if ($response->terminalApplication !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                          | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        | Example                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `terminalApplicationID`                                                                                            | *string*                                                                                                           | :heavy_check_mark:                                                                                                 | N/A                                                                                                                | 12345678-1234-1234-1234-123456789012                                                                               |
+| `addTerminalApplicationSigningDigests`                                                                             | [Components\AddTerminalApplicationSigningDigests](../../Models/Components/AddTerminalApplicationSigningDigests.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |                                                                                                                    |
+
+### Response
+
+**[?Operations\AddTerminalApplicationSigningDigestsResponse](../../Models/Operations/AddTerminalApplicationSigningDigestsResponse.md)**
+
+### Errors
+
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Errors\GenericError             | 400, 409                        | application/json                |
+| Errors\TerminalApplicationError | 422                             | application/json                |
+| Errors\APIException             | 4XX, 5XX                        | \*/\*                           |
 
 ## createVersion
 

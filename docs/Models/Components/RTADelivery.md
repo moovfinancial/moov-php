@@ -1,0 +1,15 @@
+# RTADelivery
+
+The record of the delivery attempts of a real-time authorization (RTA) message.
+
+
+## Fields
+
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `status`                                                                                 | [Components\RTADeliveryStatus](../../Models/Components/RTADeliveryStatus.md)             | :heavy_check_mark:                                                                       | The delivery status of the message.                                                      |
+| `attempts`                                                                               | *int*                                                                                    | :heavy_check_mark:                                                                       | The number of delivery attempts Moov has made.                                           |
+| `firstAttemptOn`                                                                         | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                            | :heavy_minus_sign:                                                                       | When Moov first attempted delivery. Omitted until an attempt is made.                    |
+| `nextAttemptOn`                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                            | :heavy_minus_sign:                                                                       | When Moov will next attempt delivery. Only present while `status` is `pending`.          |
+| `lastResponseCode`                                                                       | *?int*                                                                                   | :heavy_minus_sign:                                                                       | The HTTP status code the endpoint last responded with. Omitted if there was no response. |
+| `lastOutcome`                                                                            | [?Components\RTADeliveryOutcome](../../Models/Components/RTADeliveryOutcome.md)          | :heavy_minus_sign:                                                                       | The result of the last delivery attempt. Omitted until an attempt is made.               |

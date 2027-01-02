@@ -40,7 +40,12 @@ class CreateTerminalApplication
     public ?string $packageName = null;
 
     /**
-     * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+     * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint that Play Console lists for the Play app signing key. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     *
+     *
+     * Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     *
+     * This field continues to work. In v2027.01 and later, use `sha256Digests`.
      *
      * @var ?string $sha256Digest
      */
@@ -58,19 +63,36 @@ class CreateTerminalApplication
     public ?string $versionCode = null;
 
     /**
+     * SHA-256 fingerprints of the Play app signing key certificates. For Android, send at least one of `sha256Digest` and `sha256Digests`. New integrations should use `sha256Digests` and register every SHA-256 fingerprint Play Console lists for the app signing key.
+     *
+     *
+     * If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     *
+     * Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
+     *
+     * @var ?array<string> $sha256Digests
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sha256Digests')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $sha256Digests = null;
+
+    /**
      * @param  \Moov\MoovPhp\Models\Components\TerminalApplicationPlatform  $platform
      * @param  ?string  $appBundleID
      * @param  ?string  $packageName
      * @param  ?string  $sha256Digest
      * @param  ?string  $versionCode
+     * @param  ?array<string>  $sha256Digests
      * @phpstan-pure
      */
-    public function __construct(TerminalApplicationPlatform $platform, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null)
+    public function __construct(TerminalApplicationPlatform $platform, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null, ?array $sha256Digests = null)
     {
         $this->platform = $platform;
         $this->appBundleID = $appBundleID;
         $this->packageName = $packageName;
         $this->sha256Digest = $sha256Digest;
         $this->versionCode = $versionCode;
+        $this->sha256Digests = $sha256Digests;
     }
 }

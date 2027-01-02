@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CollectFunds - Underwriting data for the collect-funds capabilities, grouped by payment method. */
 class CollectFunds
 {
     /**
+     * Underwriting data for the `collect-funds.ach` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CollectFundsAch $ach
      */
@@ -21,6 +23,7 @@ class CollectFunds
     public ?CollectFundsAch $ach = null;
 
     /**
+     * Underwriting data for the `collect-funds.card-payments` capability.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CollectFundsCardPayments $cardPayments
      */

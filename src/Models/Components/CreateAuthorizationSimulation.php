@@ -36,15 +36,37 @@ class CreateAuthorizationSimulation
     public ?SimulationIssuingMerchantData $merchantData = null;
 
     /**
+     * Address verification (AVS) data that the merchant sends with the authorization.
+     *
+     *
+     * When provided, at least one of `address` or `postalCode` must be set.
+     *
+     * Moov compares this data with the card's billing address, the account's address,
+     * and the authorized user's address if there is one.
+     *
+     * The result is in `avsResult` on the corresponding authorization and its activity record.
+     *
+     * To get a match, send values that match one of those addresses. You cannot request a specific result directly.
+     *
+     * @var ?\Moov\MoovPhp\Models\Components\SimulationVerificationData $verificationData
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('verificationData')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Moov\MoovPhp\Models\Components\SimulationVerificationData|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?SimulationVerificationData $verificationData = null;
+
+    /**
      * @param  string  $issuedCardID
      * @param  string  $amount
      * @param  ?\Moov\MoovPhp\Models\Components\SimulationIssuingMerchantData  $merchantData
+     * @param  ?\Moov\MoovPhp\Models\Components\SimulationVerificationData  $verificationData
      * @phpstan-pure
      */
-    public function __construct(string $issuedCardID, string $amount, ?SimulationIssuingMerchantData $merchantData = null)
+    public function __construct(string $issuedCardID, string $amount, ?SimulationIssuingMerchantData $merchantData = null, ?SimulationVerificationData $verificationData = null)
     {
         $this->issuedCardID = $issuedCardID;
         $this->amount = $amount;
         $this->merchantData = $merchantData;
+        $this->verificationData = $verificationData;
     }
 }

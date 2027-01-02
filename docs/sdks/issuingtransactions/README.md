@@ -16,6 +16,26 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [listRTADeliveryStates](#listrtadeliverystates) - List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [listRTAMessages](#listrtamessages) - List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [getRTAMessage](#getrtamessage) - Retrieve a real-time authorization (RTA) message with its delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [replayRTAMessages](#replayrtamessages) - Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [createRTASigningSecret](#creatertasigningsecret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
 earlier secondary secret is retired. The response is the only time Moov returns the secret value.
 
@@ -234,6 +254,240 @@ if ($response->rtaConfig !== null) {
 | --------------------- | --------------------- | --------------------- |
 | Errors\GenericError   | 400, 409              | application/json      |
 | Errors\RTAConfigError | 422                   | application/json      |
+| Errors\APIException   | 4XX, 5XX              | \*/\*                 |
+
+## listRTADeliveryStates
+
+List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="listRTADeliveryStates" method="get" path="/issuing/real-time-authorization/{accountID}/delivery-states" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->listRTADeliveryStates(
+    accountID: '<id>'
+);
+
+if ($response->rtaDeliveryStates !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[?Operations\ListRTADeliveryStatesResponse](../../Models/Operations/ListRTADeliveryStatesResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## listRTAMessages
+
+List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="listRTAMessages" method="get" path="/issuing/real-time-authorization/{accountID}/messages" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+use Moov\MoovPhp\Models\Operations;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$request = new Operations\ListRTAMessagesRequest(
+    accountID: '<id>',
+    count: 20,
+);
+
+$response = $sdk->issuingTransactions->listRTAMessages(
+    request: $request
+);
+
+if ($response->rtaMessages !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `$request`                                                                             | [Operations\ListRTAMessagesRequest](../../Models/Operations/ListRTAMessagesRequest.md) | :heavy_check_mark:                                                                     | The request object to use for the request.                                             |
+
+### Response
+
+**[?Operations\ListRTAMessagesResponse](../../Models/Operations/ListRTAMessagesResponse.md)**
+
+### Errors
+
+| Error Type                  | Status Code                 | Content Type                |
+| --------------------------- | --------------------------- | --------------------------- |
+| Errors\GenericError         | 400                         | application/json            |
+| Errors\ListRTAMessagesError | 422                         | application/json            |
+| Errors\APIException         | 4XX, 5XX                    | \*/\*                       |
+
+## getRTAMessage
+
+Retrieve a real-time authorization (RTA) message with its delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="getRTAMessage" method="get" path="/issuing/real-time-authorization/{accountID}/messages/{messageID}" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->issuingTransactions->getRTAMessage(
+    accountID: '<id>',
+    messageID: '<id>'
+
+);
+
+if ($response->rtaMessage !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `messageID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The ID of the message.                                                 |
+
+### Response
+
+**[?Operations\GetRTAMessageResponse](../../Models/Operations/GetRTAMessageResponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| Errors\APIException | 4XX, 5XX            | \*/\*               |
+
+## replayRTAMessages
+
+Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="replayRTAMessages" method="post" path="/issuing/real-time-authorization/{accountID}/replays" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Moov\MoovPhp;
+use Moov\MoovPhp\Models\Components;
+
+$sdk = MoovPhp\Moov::builder()
+    ->setSecurity(
+        new Components\Security(
+            username: '',
+            password: '',
+        )
+    )
+    ->build();
+
+$rtaReplay = new Components\RTAReplay();
+
+$response = $sdk->issuingTransactions->replayRTAMessages(
+    accountID: '<id>',
+    rtaReplay: $rtaReplay
+
+);
+
+if ($response->rtaReplayResult !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `accountID`                                                            | *string*                                                               | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `rtaReplay`                                                            | [Components\RTAReplay](../../Models/Components/RTAReplay.md)           | :heavy_check_mark:                                                     | N/A                                                                    |
+
+### Response
+
+**[?Operations\ReplayRTAMessagesResponse](../../Models/Operations/ReplayRTAMessagesResponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| Errors\GenericError   | 400, 409              | application/json      |
+| Errors\RTAReplayError | 422                   | application/json      |
 | Errors\APIException   | 4XX, 5XX              | \*/\*                 |
 
 ## createRTASigningSecret
@@ -688,12 +942,12 @@ if ($response->issuedCardAuthorizationEvents !== null) {
 
 ### Parameters
 
-| Parameter                                                   | Type                                                        | Required                                                    | Description                                                 | Example                                                     |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| `accountID`                                                 | *string*                                                    | :heavy_check_mark:                                          | The Moov business account for which cards have been issued. |                                                             |
-| `authorizationID`                                           | *string*                                                    | :heavy_check_mark:                                          | N/A                                                         |                                                             |
-| `skip`                                                      | *?int*                                                      | :heavy_minus_sign:                                          | N/A                                                         | 60                                                          |
-| `count`                                                     | *?int*                                                      | :heavy_minus_sign:                                          | Page size. When omitted, the server defaults to `200`.      | 20                                                          |
+| Parameter                                                                                                   | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 | Example                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `accountID`                                                                                                 | *string*                                                                                                    | :heavy_check_mark:                                                                                          | The Moov business account for which cards have been issued.                                                 |                                                                                                             |
+| `authorizationID`                                                                                           | *string*                                                                                                    | :heavy_check_mark:                                                                                          | N/A                                                                                                         |                                                                                                             |
+| `skip`                                                                                                      | *?int*                                                                                                      | :heavy_minus_sign:                                                                                          | The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`. | 60                                                                                                          |
+| `count`                                                                                                     | *?int*                                                                                                      | :heavy_minus_sign:                                                                                          | Maximum number of results to return per page. When omitted, the server defaults to `200`.                   | 20                                                                                                          |
 
 ### Response
 

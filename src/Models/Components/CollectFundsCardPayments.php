@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** CollectFundsCardPayments - Underwriting data for the `collect-funds.card-payments` capability. */
 class CollectFundsCardPayments
 {
     /**
-     * Describes the distribution of card transactions by payment method.
+     * How the business's card transactions are split across in-person, mail or phone, and online payments. The percentages must total 100.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CardAcceptanceMethods $cardAcceptanceMethods
      */
@@ -22,6 +23,7 @@ class CollectFundsCardPayments
     public ?CardAcceptanceMethods $cardAcceptanceMethods = null;
 
     /**
+     * Whether the business currently accepts card payments.
      *
      * @var ?bool $currentlyAcceptsCards
      */
@@ -30,6 +32,7 @@ class CollectFundsCardPayments
     public ?bool $currentlyAcceptsCards = null;
 
     /**
+     * Estimated transaction activity for accepting card payments.
      *
      * @var ?\Moov\MoovPhp\Models\Components\EstimatedActivity $estimatedActivity
      */
@@ -39,6 +42,7 @@ class CollectFundsCardPayments
     public ?EstimatedActivity $estimatedActivity = null;
 
     /**
+     * How and when customers receive what they purchase. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80.
      *
      * @var ?\Moov\MoovPhp\Models\Components\Fulfillment $fulfillment
      */
@@ -48,6 +52,7 @@ class CollectFundsCardPayments
     public ?Fulfillment $fulfillment = null;
 
     /**
+     * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80.
      *
      * @var ?\Moov\MoovPhp\Models\Components\RefundPolicy $refundPolicy
      */

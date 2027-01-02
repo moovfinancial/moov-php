@@ -52,20 +52,30 @@ class TerminalApplicationError
     public ?string $versionCode = null;
 
     /**
+     *
+     * @var ?string $sha256Digests
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sha256Digests')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $sha256Digests = null;
+
+    /**
      * @param  ?string  $platform
      * @param  ?string  $appBundleID
      * @param  ?string  $packageName
      * @param  ?string  $sha256Digest
      * @param  ?string  $versionCode
+     * @param  ?string  $sha256Digests
      * @phpstan-pure
      */
-    public function __construct(?string $platform = null, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null)
+    public function __construct(?string $platform = null, ?string $appBundleID = null, ?string $packageName = null, ?string $sha256Digest = null, ?string $versionCode = null, ?string $sha256Digests = null)
     {
         $this->platform = $platform;
         $this->appBundleID = $appBundleID;
         $this->packageName = $packageName;
         $this->sha256Digest = $sha256Digest;
         $this->versionCode = $versionCode;
+        $this->sha256Digests = $sha256Digests;
     }
 
     public function toException(): TerminalApplicationErrorThrowable

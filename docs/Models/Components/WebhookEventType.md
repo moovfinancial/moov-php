@@ -26,6 +26,8 @@ The type of event that occurred.
 | `InvoiceCreated`             | invoice.created              |
 | `InvoiceUpdated`             | invoice.updated              |
 | `NetworkIDUpdated`           | networkID.updated            |
+| `PaymentLinkCreated`         | paymentLink.created          |
+| `PaymentLinkUpdated`         | paymentLink.updated          |
 | `PaymentMethodEnabled`       | paymentMethod.enabled        |
 | `PaymentMethodDisabled`      | paymentMethod.disabled       |
 | `RefundCreated`              | refund.created               |

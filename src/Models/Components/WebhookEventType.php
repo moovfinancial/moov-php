@@ -31,6 +31,8 @@ enum WebhookEventType: string
     case InvoiceCreated = 'invoice.created';
     case InvoiceUpdated = 'invoice.updated';
     case NetworkIDUpdated = 'networkID.updated';
+    case PaymentLinkCreated = 'paymentLink.created';
+    case PaymentLinkUpdated = 'paymentLink.updated';
     case PaymentMethodEnabled = 'paymentMethod.enabled';
     case PaymentMethodDisabled = 'paymentMethod.disabled';
     case RefundCreated = 'refund.created';

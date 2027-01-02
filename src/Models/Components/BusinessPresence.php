@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
+/** How the business operates and interacts with its customers. */
 enum BusinessPresence: string
 {
     case CommercialOffice = 'commercial-office';

@@ -72,6 +72,7 @@ class Capability
     public ?CapabilityRequirement $requirements = null;
 
     /**
+     * The reason the capability was disabled. Present when `status` is `disabled`.
      *
      * @var ?string $disabledReason
      */

@@ -13,6 +13,7 @@ namespace Moov\MoovPhp\Models\Components;
 class Underwriting
 {
     /**
+     * The average transaction amount, in whole US dollars.
      *
      * @var ?int $averageTransactionSize
      */
@@ -21,6 +22,7 @@ class Underwriting
     public ?int $averageTransactionSize = null;
 
     /**
+     * The largest single transaction amount, in whole US dollars.
      *
      * @var ?int $maxTransactionSize
      */
@@ -29,6 +31,7 @@ class Underwriting
     public ?int $maxTransactionSize = null;
 
     /**
+     * The average total transaction volume per month, in whole US dollars.
      *
      * @var ?int $averageMonthlyTransactionVolume
      */
@@ -47,6 +50,7 @@ class Underwriting
     public ?UnderwritingStatus $status = null;
 
     /**
+     * The percentage of transactions by customer type. Should total 100.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeByCustomerType $volumeByCustomerType
      */
@@ -56,6 +60,7 @@ class Underwriting
     public ?VolumeByCustomerType $volumeByCustomerType = null;
 
     /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CardVolumeDistribution $cardVolumeDistribution
      */
@@ -65,6 +70,7 @@ class Underwriting
     public ?CardVolumeDistribution $cardVolumeDistribution = null;
 
     /**
+     * Details about how the business fulfills orders.
      *
      * @var ?\Moov\MoovPhp\Models\Components\FulfillmentDetails $fulfillment
      */
@@ -74,6 +80,7 @@ class Underwriting
     public ?FulfillmentDetails $fulfillment = null;
 
     /**
+     * Where the business's customers are located.
      *
      * @var ?\Moov\MoovPhp\Models\Components\GeographicReach $geographicReach
      */
@@ -83,6 +90,7 @@ class Underwriting
     public ?GeographicReach $geographicReach = null;
 
     /**
+     * How the business operates and interacts with its customers.
      *
      * @var ?\Moov\MoovPhp\Models\Components\BusinessPresence $businessPresence
      */
@@ -101,6 +109,7 @@ class Underwriting
     public ?PendingLitigation $pendingLitigation = null;
 
     /**
+     * The percentage of transactions by customer type. The percentages should total 100.
      *
      * @var ?\Moov\MoovPhp\Models\Components\VolumeShareByCustomerType $volumeShareByCustomerType
      */
@@ -110,6 +119,7 @@ class Underwriting
     public ?VolumeShareByCustomerType $volumeShareByCustomerType = null;
 
     /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
      *
      * @var ?\Moov\MoovPhp\Models\Components\CollectFunds $collectFunds
      */
@@ -119,6 +129,7 @@ class Underwriting
     public ?CollectFunds $collectFunds = null;
 
     /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities.
      *
      * @var ?\Moov\MoovPhp\Models\Components\MoneyTransfer $moneyTransfer
      */
@@ -128,6 +139,7 @@ class Underwriting
     public ?MoneyTransfer $moneyTransfer = null;
 
     /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
      *
      * @var ?\Moov\MoovPhp\Models\Components\SendFunds $sendFunds
      */

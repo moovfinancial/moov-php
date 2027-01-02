@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Moov\MoovPhp\Models\Components;
 
 
-/** GeneratedBy - The entity that generated the fee. */
+/** GeneratedBy - Object indicating what generated the fee (TransferID, CardID, DisputeID, AccountID, or BankAccountID). */
 class GeneratedBy
 {
     /**
